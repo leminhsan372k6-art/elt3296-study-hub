@@ -252,6 +252,58 @@ function fromBase64Utf8(b64) {
   return new TextDecoder('utf-8', { fatal: false }).decode(bytes);
 }
 
+function stripAnsi(str) {
+  return String(str || '').replace(/\x1b\[[0-9;?]*[ -/]*[@-~]/g, '');
+}
+
+async function runViaGodbolt(source, signal) {
+  const res = await fetch('https://godbolt.org/api/compiler/cg142/compile', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify({
+      source,
+      options: {
+        userArguments: '-O0 -std=gnu11 -pthread -lm',
+        executeParameters: { args: [], stdin: '' },
+        compilerOptions: { executorRequest: true },
+        filters: { execute: true },
+      },
+      lang: 'c',
+    }),
+    signal,
+  });
+  if (!res.ok) throw new Error(`Godbolt HTTP ${res.status}`);
+  const data = await res.json();
+  const buildCode = Number(data.buildResult?.code ?? 0);
+  if (buildCode !== 0 || !data.didExecute) {
+    const rawErr = (data.buildResult?.stderr || data.stderr || [])
+      .map((x) => x.text || '')
+      .join('\n');
+    const cleanErr = stripAnsi(rawErr).trim();
+    if (cleanErr || buildCode !== 0) {
+      return {
+        engine: 'Compiler Explorer GCC 14',
+        compileError: cleanErr || 'Compilation Error',
+        stdout: '',
+        stderr: '',
+      };
+    }
+    throw new Error('Godbolt did not execute binary');
+  }
+  const stdout = (data.stdout || []).map((x) => x.text ?? '').join('\n');
+  const stderr = (data.stderr || []).map((x) => x.text ?? '').join('\n');
+  return {
+    engine: 'Compiler Explorer GCC 14',
+    compileError: '',
+    stdout,
+    stderr,
+    exitCode: Number(data.code ?? 0),
+  };
+}
+
 async function runViaWandbox(source, signal) {
   const res = await fetch('https://wandbox.org/api/compile.json', {
     method: 'POST',
@@ -262,7 +314,7 @@ async function runViaWandbox(source, signal) {
       stdin: '',
       'compiler-option-raw': '-O0\n-std=gnu11\n-pthread\n-lm',
     }),
-    signal: signal || AbortSignal.timeout(10000),
+    signal,
   });
   if (!res.ok) throw new Error(`Wandbox HTTP ${res.status}`);
   const data = await res.json();
@@ -281,26 +333,29 @@ async function runViaWandbox(source, signal) {
   };
 }
 
-async function runViaJudge0(source, signal) {
-  const res = await fetch('https://ce.judge0.com/submissions/?base64_encoded=true&wait=true', {
+async function runViaJudge0Endpoint(baseUrl, languageId, engineLabel, source, signal) {
+  const res = await fetch(`${baseUrl}/submissions/?base64_encoded=true&wait=true`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       source_code: toBase64Utf8(source),
-      language_id: 50,
+      language_id: languageId,
       stdin: '',
       compiler_options: '-O0 -std=gnu11 -pthread -lm',
     }),
-    signal: signal || AbortSignal.timeout(10000),
+    signal,
   });
-  if (!res.ok) throw new Error(`Judge0 HTTP ${res.status}`);
+  if (!res.ok) throw new Error(`${engineLabel} HTTP ${res.status}`);
   const data = await res.json();
   const compileOut = fromBase64Utf8(data.compile_output);
   if (data.status?.id === 6) {
-    return { engine: 'Judge0 GCC', compileError: compileOut || 'Compilation Error', stdout: '', stderr: '' };
+    return { engine: engineLabel, compileError: compileOut || 'Compilation Error', stdout: '', stderr: '' };
+  }
+  if (data.status?.id === 13) {
+    throw new Error(`${engineLabel} Internal Error`);
   }
   return {
-    engine: 'Judge0 GCC',
+    engine: engineLabel,
     compileError: '',
     stdout: fromBase64Utf8(data.stdout),
     stderr: fromBase64Utf8(data.stderr),
@@ -309,18 +364,81 @@ async function runViaJudge0(source, signal) {
 }
 
 async function compileAndRunBatch(source) {
-  // Hedged parallel race: Judge0 CE & Wandbox race in parallel; fastest server wins immediately and cancels the slower request!
-  const ac1 = new AbortController();
-  const ac2 = new AbortController();
-  const timer = setTimeout(() => { ac1.abort(); ac2.abort(); }, 12000);
+  // 4-Engine Tiered Failover Race (Godbolt GCC 14 + Judge0 CE -> automatic fallback to Judge0 Extra-CE + Wandbox):
+  // - Wave 1 starts immediately (2 fastest, rock-solid CORS servers).
+  // - Wave 2 automatically joins if Wave 1 both fail OR hasn't answered after 4s.
+  // - First server to respond wins immediately and cancels all remaining requests.
+  const controllers = [new AbortController(), new AbortController(), new AbortController(), new AbortController()];
+  const abortOthers = (keepIdx) => {
+    controllers.forEach((ac, i) => {
+      if (i !== keepIdx) {
+        try { ac.abort(); } catch { /* ignore */ }
+      }
+    });
+  };
+  const globalTimer = setTimeout(() => {
+    controllers.forEach((ac) => {
+      try { ac.abort(); } catch { /* ignore */ }
+    });
+  }, 22000);
+
+  const errors = [];
+  let settled = false;
+
+  const launch = (idx, label, fn) =>
+    fn(source, controllers[idx].signal).then(
+      (result) => {
+        if (!settled) {
+          settled = true;
+          abortOthers(idx);
+        }
+        return result;
+      },
+      (err) => {
+        const msg = err?.name === 'AbortError' ? 'Timeout' : err?.message || 'Lỗi mạng';
+        errors.push(`${label}: ${msg}`);
+        throw err;
+      }
+    );
+
   try {
-    const winner = await Promise.any([
-      runViaJudge0(source, ac1.signal).then((r) => { ac2.abort(); return r; }),
-      runViaWandbox(source, ac2.signal).then((r) => { ac1.abort(); return r; }),
-    ]);
-    return winner;
+    const pGodbolt = launch(0, 'Godbolt', runViaGodbolt);
+    const pJudge0 = launch(1, 'Judge0', (s, sig) =>
+      runViaJudge0Endpoint('https://ce.judge0.com', 50, 'Judge0 GCC', s, sig)
+    );
+
+    const wave1 = Promise.any([pGodbolt, pJudge0]);
+
+    // Trigger backup wave if Wave 1 doesn't finish in 4s OR fails immediately (e.g., 429 / ISP block)
+    const wave2Trigger = new Promise((resolve) => {
+      const t = setTimeout(resolve, 4000);
+      wave1.then(
+        () => {
+          clearTimeout(t);
+          resolve();
+        },
+        () => {
+          clearTimeout(t);
+          resolve();
+        }
+      );
+    });
+
+    const wave2 = wave2Trigger.then(() => {
+      if (settled) throw new Error('Already settled');
+      const pExtra = launch(2, 'Judge0-Extra', (s, sig) =>
+        runViaJudge0Endpoint('https://extra-ce.judge0.com', 1, 'Judge0 Clang C11', s, sig)
+      );
+      const pWandbox = launch(3, 'Wandbox', runViaWandbox);
+      return Promise.any([pExtra, pWandbox]);
+    });
+
+    return await Promise.any([wave1, wave2]);
+  } catch {
+    const summary = errors.length ? errors.join(' | ') : 'Không có kết nối Internet hoặc bị tường lửa chặn';
+    throw new Error(summary);
   } finally {
-    clearTimeout(timer);
+    clearTimeout(globalTimer);
   }
 }
 

@@ -2,7 +2,7 @@
 import { esc, formatInlineCode, highlightCodeSnippet, shuffleArray, scrollTopInstant } from '../core/dom.js?v=12';
 import { renderLatexInElement } from '../core/latex.js';
 import { attachIdeEditor } from '../core/code-editor-ide.js?v=12';
-import { runRealTestSuite, buildSetupSummary, buildCheckFileSummary, formatStdinPreview } from '../core/c-runner.js?v=15';
+import { runRealTestSuite, buildSetupSummary, buildCheckFileSummary, formatStdinPreview } from '../core/c-runner.js?v=16';
 import { formatSavedTime } from '../core/storage.js';
 import { snapshotCompletions, notifyNewCompletions } from '../core/progress.js?v=11';
 import { OFFICIAL_SEB_40, gradeSubmission } from '../../data/code-50/index.js?v=11';
