@@ -3,13 +3,14 @@
   position: sticky;
   top: 66px;
   z-index: 24;
+  max-width: 920px;
+  margin: 0 auto 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
   padding: 10px 14px;
-  margin-bottom: 12px;
   border-radius: 13px;
   background: var(--surface);
   border: 1.5px solid var(--accent);
@@ -51,28 +52,24 @@
   flex-shrink: 0;
 }
 
-/* E-Book Spread & Code Companion */
+/* Centered Editorial E-Book Column + Full-Width Code Companion Below */
 .ebook-toolbar {
+  max-width: 920px;
+  margin: 0 auto 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 14px;
 }
 
 .ebook-spread {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(340px, 0.95fr);
+  grid-template-columns: minmax(0, 920px);
+  justify-content: center;
   gap: 20px;
   align-items: start;
 }
-
-.ebook-spread.code-left {
-  grid-template-columns: minmax(340px, 0.95fr) minmax(0, 1.35fr);
-}
-.ebook-spread.code-left .book-sheet { order: 2; }
-.ebook-spread.code-left .companion-col { order: 1; }
 
 .ebook-spread.mode-book-only {
   grid-template-columns: minmax(0, 920px);
@@ -256,16 +253,13 @@
   color: var(--mut);
 }
 
-/* Sticky Code Companion Column */
+/* Bottom Full-Width Code Companion Card (cleanly placed below the centered Book Sheet) */
 .companion-col {
-  position: sticky;
-  top: 72px;
-  max-height: calc(100vh - 92px);
-  overflow-y: auto;
   background: var(--code-bg);
   color: var(--code-fg);
   border: 1px solid var(--code-bd);
-  border-radius: 16px;
+  border-radius: 18px;
+  overflow: hidden;
   box-shadow: var(--shadow-card);
 }
 
@@ -273,29 +267,29 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 11px 15px;
+  padding: 13px 20px;
   background: var(--code-head);
   border-bottom: 1px solid var(--code-bd);
   font-family: var(--font-ui);
-  font-size: 12.8px;
+  font-size: 13.4px;
   font-weight: 650;
 }
 
 .companion-tabs {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 4px;
-  padding: 10px 12px 0;
+  gap: 8px;
+  padding: 14px 20px 0;
 }
 
 .companion-step-btn {
-  padding: 6px 8px;
-  border-radius: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.04);
   color: var(--code-mut);
   font-family: var(--font-ui);
-  font-size: 11.8px;
+  font-size: 12.4px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -307,24 +301,24 @@
 }
 
 .companion-body {
-  padding: 14px 16px 18px;
+  padding: 16px 20px 20px;
 }
 
 .companion-code {
-  margin: 10px 0 12px;
-  padding: 13px 14px;
-  border-radius: 10px;
+  margin: 12px 0 14px;
+  padding: 14px 16px;
+  border-radius: 11px;
   background: #0a0c10;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 12.6px;
-  line-height: 1.62;
+  font-size: 13.2px;
+  line-height: 1.65;
   overflow-x: auto;
   white-space: pre;
 }
 
 @media (max-width: 1120px) {
-  .ebook-spread, .ebook-spread.code-left { grid-template-columns: 1fr; }
-  .ebook-spread.code-left .book-sheet, .ebook-spread.code-left .companion-col { order: unset; }
-  .companion-col { position: static; max-height: none; }
+  .ebook-spread { grid-template-columns: 1fr; }
   .book-sheet { padding: 22px 18px; }
+  .companion-head, .companion-body { padding-inline: 14px; }
+  .companion-tabs { padding-inline: 14px; }
 }

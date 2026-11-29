@@ -3,7 +3,7 @@ import { scrollTopInstant } from './core/dom.js';
 import { snapshotCompletions, notifyNewCompletions } from './core/progress.js?v=11';
 import { TOPICS, ORDERED_TOPIC_IDS } from '../data/book/chapters-data.js';
 import { renderTopBar, renderBookSidebar, renderSearchModal, renderVaultModal } from './ui/shell.js?v=11';
-import { renderEbookView, bindEbookView, stepBookPage, clearAutoReadTimer } from './ui/ebook-view.js?v=17';
+import { renderEbookView, bindEbookView, stepBookPage, clearAutoReadTimer } from './ui/ebook-view.js?v=18';
 import { renderMcqView, bindMcqView, startMcqForChapter, startMcqForTopic, jumpToMcqById, openSavedMcqExam, prepareReturnToMcq } from './ui/mcq-view.js?v=17';
 import { renderCodeView, bindCodeView } from './ui/code-view.js?v=17';
 import { renderMockExamView, bindMockExamView, openSavedFullMockExam } from './ui/mock-exam-view.js?v=16';

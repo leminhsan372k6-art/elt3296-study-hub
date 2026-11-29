@@ -109,12 +109,7 @@ export function renderEbookView(state, mcqBank = []) {
   const chStats = getAllChaptersProgress(state, mcqBank);
   const completedTopicCount = ORDERED_TOPIC_IDS.filter((id) => getTopicProgress(state, id, mcqBank).completed).length;
 
-  const spreadClass =
-    state.bookMode === 'book-only'
-      ? 'mode-book-only'
-      : state.codeSide === 'left'
-        ? 'code-left'
-        : '';
+  const spreadClass = state.bookMode === 'book-only' ? 'mode-book-only' : '';
 
   const ret = state.bookReturnContext;
   const returnBanner = ret
@@ -138,13 +133,8 @@ export function renderEbookView(state, mcqBank = []) {
     ${returnBanner}
     <div class="ebook-toolbar">
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-        <button type="button" class="btn sm ${state.bookMode === 'split' ? 'active' : ''}" data-bookmode="split">Sách + Code</button>
+        <button type="button" class="btn sm ${state.bookMode !== 'book-only' ? 'active' : ''}" data-bookmode="split">Sách + Code (dưới bài)</button>
         <button type="button" class="btn sm ${state.bookMode === 'book-only' ? 'active' : ''}" data-bookmode="book-only">Chỉ trang sách</button>
-        ${
-          state.bookMode === 'split'
-            ? `<button type="button" class="btn sm" id="btnFlipBookCode">⇄ Đổi Code sang ${state.codeSide === 'left' ? 'Phải' : 'Trái'}</button>`
-            : ''
-        }
       </div>
       <div style="font-family:var(--font-ui);font-size:12.4px;color:var(--mut)">
         Phím <span class="kbd">←</span> <span class="kbd">→</span> lật trang · Hoàn thành <b>${completedTopicCount}/${ORDERED_TOPIC_IDS.length}</b> mục · <b>${chStats.completedChapters}/7</b> chương
