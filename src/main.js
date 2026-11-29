@@ -1,11 +1,11 @@
-import { createAppState } from './core/state.js?v=15';
+import { createAppState } from './core/state.js?v=17';
 import { scrollTopInstant } from './core/dom.js';
 import { snapshotCompletions, notifyNewCompletions } from './core/progress.js?v=11';
 import { TOPICS, ORDERED_TOPIC_IDS } from '../data/book/chapters-data.js';
 import { renderTopBar, renderBookSidebar, renderSearchModal, renderVaultModal } from './ui/shell.js?v=11';
-import { renderEbookView, bindEbookView, stepBookPage, clearAutoReadTimer } from './ui/ebook-view.js?v=11';
-import { renderMcqView, bindMcqView, startMcqForChapter, startMcqForTopic, jumpToMcqById, openSavedMcqExam } from './ui/mcq-view.js?v=11';
-import { renderCodeView, bindCodeView } from './ui/code-view.js?v=16';
+import { renderEbookView, bindEbookView, stepBookPage, clearAutoReadTimer } from './ui/ebook-view.js?v=17';
+import { renderMcqView, bindMcqView, startMcqForChapter, startMcqForTopic, jumpToMcqById, openSavedMcqExam, prepareReturnToMcq } from './ui/mcq-view.js?v=17';
+import { renderCodeView, bindCodeView } from './ui/code-view.js?v=17';
 import { renderMockExamView, bindMockExamView, openSavedFullMockExam } from './ui/mock-exam-view.js?v=16';
 import { renderExtrasView, bindExtrasView } from './ui/extras-view.js';
 
@@ -105,6 +105,21 @@ async function boot() {
           persist();
           render();
           scrollTopInstant();
+        },
+        (retCtx) => {
+          state.bookReturnContext = null;
+          if (retCtx?.kind === 'mcq') {
+            prepareReturnToMcq(retCtx);
+            state.activeTab = 'mcq';
+            persist();
+            render();
+          } else if (retCtx?.kind === 'code') {
+            if (retCtx.crId) state.sebSelectedId = retCtx.crId;
+            state.activeTab = 'code';
+            persist();
+            render();
+            scrollTopInstant();
+          }
         }
       );
     } else if (state.activeTab === 'mcq') {
@@ -143,7 +158,23 @@ async function boot() {
   function bindShellEvents() {
     document.querySelectorAll('[data-switch-tab]').forEach((b) => {
       b.addEventListener('click', () => {
-        state.activeTab = b.dataset.switchTab;
+        const targetTab = b.dataset.switchTab;
+        const ret = state.bookReturnContext;
+        if (targetTab === 'mcq' && ret?.kind === 'mcq') {
+          state.bookReturnContext = null;
+          prepareReturnToMcq(ret);
+          state.activeTab = 'mcq';
+          persist();
+          render();
+          return;
+        }
+        if (targetTab === 'code' && ret?.kind === 'code') {
+          if (ret.crId) state.sebSelectedId = ret.crId;
+          state.bookReturnContext = null;
+        } else if (targetTab !== 'book') {
+          state.bookReturnContext = null;
+        }
+        state.activeTab = targetTab;
         persist();
         render();
         scrollTopInstant();

@@ -133,6 +133,7 @@ export function createAppState(defaultTopicId = '1-1') {
     searchQuery: '',
     vaultOpen: false,
     vaultTab: 'code', // 'code' | 'mcq'
+    bookReturnContext: null, // { kind: 'mcq'|'code', mcqId, mcqIdx, mcqTotal, mcqMode, crId, label, snippet, topicId }
     lastSavedAt: 0,
   };
 

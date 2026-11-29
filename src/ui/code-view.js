@@ -892,6 +892,14 @@ export function bindCodeView(state, persist, rerender, actions = {}) {
 
   document.querySelectorAll('[data-goto-book-topic]').forEach((b) => {
     b.addEventListener('click', () => {
+      state.bookReturnContext = {
+        kind: 'code',
+        crId: activeQ.id,
+        label: activeQ.id,
+        modeName: 'Tự luận Code',
+        snippet: activeQ.title || '',
+        topicId: b.dataset.gotoBookTopic,
+      };
       state.topicId = b.dataset.gotoBookTopic;
       state.bookSubKind = 'topic';
       state.activeTab = 'book';

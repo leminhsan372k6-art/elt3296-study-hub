@@ -80,6 +80,18 @@
   padding: 20px 22px;
   box-shadow: var(--shadow-card);
   scroll-margin-top: 84px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.mcq-card.is-return-focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft), 0 12px 28px rgba(15, 23, 42, 0.12);
+  animation: mcqReturnPulse 1.2s ease-out;
+}
+
+@keyframes mcqReturnPulse {
+  0% { box-shadow: 0 0 0 8px var(--accent-soft), 0 12px 28px rgba(15, 23, 42, 0.16); }
+  100% { box-shadow: 0 0 0 3px var(--accent-soft), 0 12px 28px rgba(15, 23, 42, 0.12); }
 }
 
 .mcq-card-head {

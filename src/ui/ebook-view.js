@@ -116,7 +116,26 @@ export function renderEbookView(state, mcqBank = []) {
         ? 'code-left'
         : '';
 
+  const ret = state.bookReturnContext;
+  const returnBanner = ret
+    ? `<div class="book-return-bar" id="bookReturnBar" role="region" aria-label="Quay lại câu đang làm">
+        <div class="book-return-info">
+          <span class="book-return-badge">🎯 ${esc(ret.modeName || 'Trắc nghiệm')}</span>
+          <span class="book-return-text">
+            Đang tra lý thuyết cho <b>${esc(ret.label || '')}</b>${ret.snippet ? ` — <i>“${esc(ret.snippet)}${ret.snippet.length >= 75 ? '…' : ''}”</i>` : ''}
+          </span>
+        </div>
+        <div class="book-return-actions">
+          <button type="button" class="btn sm primary" id="btnReturnFromBook">
+            ← Quay lại làm tiếp ${esc(ret.label || 'câu vừa rồi')}
+          </button>
+          <button type="button" class="btn sm ghost" id="btnDismissBookReturn" title="Ẩn thanh quay lại">✕</button>
+        </div>
+      </div>`
+    : '';
+
   const toolbar = `
+    ${returnBanner}
     <div class="ebook-toolbar">
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
         <button type="button" class="btn sm ${state.bookMode === 'split' ? 'active' : ''}" data-bookmode="split">Sách + Code</button>
@@ -296,7 +315,7 @@ export function renderEbookView(state, mcqBank = []) {
   `;
 }
 
-export function bindEbookView(state, mcqBank, persist, rerender, onJumpMcqChapter, onJumpMcqTopic) {
+export function bindEbookView(state, mcqBank, persist, rerender, onJumpMcqChapter, onJumpMcqTopic, onReturnFromBook) {
   clearAutoReadTimer();
   const sheet = document.getElementById('bookSheetEl');
   if (sheet) renderLatexInElement(sheet);
@@ -357,10 +376,24 @@ export function bindEbookView(state, mcqBank, persist, rerender, onJumpMcqChapte
     });
   });
 
+  document.getElementById('btnReturnFromBook')?.addEventListener('click', () => {
+    clearAutoReadTimer();
+    markCurrentRead(false);
+    if (onReturnFromBook && state.bookReturnContext) {
+      onReturnFromBook(state.bookReturnContext);
+    }
+  });
+
+  document.getElementById('btnDismissBookReturn')?.addEventListener('click', () => {
+    state.bookReturnContext = null;
+    rerender();
+  });
+
   document.querySelectorAll('[data-jump-code]').forEach((b) => {
     b.addEventListener('click', () => {
       clearAutoReadTimer();
       markCurrentRead(false);
+      state.bookReturnContext = null;
       state.sebSelectedId = b.dataset.jumpCode;
       state.sebPartFilter = 'all';
       state.sebDiffFilter = 'all';
@@ -375,6 +408,7 @@ export function bindEbookView(state, mcqBank, persist, rerender, onJumpMcqChapte
     b.addEventListener('click', () => {
       clearAutoReadTimer();
       markCurrentRead(false);
+      state.bookReturnContext = null;
       if (onJumpMcqTopic) onJumpMcqTopic(b.dataset.jumpMcqTopic, Number(b.dataset.jumpMcqChNum));
     });
   });
@@ -383,6 +417,7 @@ export function bindEbookView(state, mcqBank, persist, rerender, onJumpMcqChapte
     b.addEventListener('click', () => {
       clearAutoReadTimer();
       markCurrentRead(false);
+      state.bookReturnContext = null;
       onJumpMcqChapter(Number(b.dataset.jumpMcqCh));
     });
   });

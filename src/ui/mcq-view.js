@@ -28,6 +28,7 @@ const mcqSession = {
   examReviewingRecord: null,
   examSecondsLeft: 30 * 60,
   timerId: null,
+  pendingFocus: null, // { id, idx } when returning from E-book theory view
 };
 
 function stopExamTimer() {
@@ -82,7 +83,19 @@ export function jumpToMcqById(bank, id, chapterNum) {
   mcqSession.chapterFilter = String(chapterNum || 'all');
   mcqSession.topicFilter = null;
   mcqSession.tagFilter = 'all';
+  mcqSession.pendingFocus = { id: String(id), idx: 0 };
   rebuildPracticeList(bank, id);
+}
+
+export function prepareReturnToMcq(ctx) {
+  if (!ctx) return;
+  if (ctx.mcqMode && ['practice', 'wrong', 'exam'].includes(ctx.mcqMode)) {
+    mcqSession.mode = ctx.mcqMode;
+  }
+  mcqSession.pendingFocus = {
+    id: ctx.mcqId || '',
+    idx: typeof ctx.mcqIdx === 'number' ? ctx.mcqIdx : -1,
+  };
 }
 
 export function openSavedMcqExam(record) {
@@ -210,7 +223,7 @@ function formatClock(sec) {
 function renderQuestionCard(q, idx, total, { picked, reveal, isExam, flagged }) {
   const letters = ['A', 'B', 'C', 'D'];
   return `
-    <article class="mcq-card" id="mcqCard-${idx}">
+    <article class="mcq-card" id="mcqCard-${idx}" data-mcq-card-id="${esc(q.id)}">
       <div class="mcq-card-head">
         <div class="mcq-badges">
           <span style="font-weight:700;color:var(--fg)">Câu ${idx + 1} / ${total}</span>
@@ -222,7 +235,7 @@ function renderQuestionCard(q, idx, total, { picked, reveal, isExam, flagged }) 
         <div style="display:flex;align-items:center;gap:6px">
           ${
             q.topicId && !isExam
-              ? `<button type="button" class="btn sm ghost" data-goto-book-topic="${esc(q.topicId)}" title="Mở bài học gốc trong sách">📖 Xem lý thuyết</button>`
+              ? `<button type="button" class="btn sm ghost" data-goto-book-topic="${esc(q.topicId)}" data-return-mcq-id="${esc(q.id)}" data-return-mcq-idx="${idx}" data-return-mcq-total="${total}" title="Mở bài học gốc trong sách (có nút quay lại đúng câu này)">📖 Xem lý thuyết</button>`
               : ''
           }
           ${
@@ -261,7 +274,7 @@ function renderQuestionCard(q, idx, total, { picked, reveal, isExam, flagged }) 
               <b>Giải thích chi tiết (${letters[q.answer]} đúng):</b> ${formatInlineCode(q.explain)}
               ${
                 q.topicId
-                  ? `<div style="margin-top:8px"><button type="button" class="btn sm" data-goto-book-topic="${esc(q.topicId)}">📖 Ôn lại bài học gốc (${esc(q.topicId)}) →</button></div>`
+                  ? `<div style="margin-top:8px"><button type="button" class="btn sm" data-goto-book-topic="${esc(q.topicId)}" data-return-mcq-id="${esc(q.id)}" data-return-mcq-idx="${idx}" data-return-mcq-total="${total}">📖 Ôn lại bài học gốc (${esc(q.topicId)}) →</button></div>`
                   : ''
               }
             </div>`
@@ -673,6 +686,29 @@ export function bindMcqView(state, bank, persist, rerender) {
   document.querySelectorAll('[data-goto-book-topic]').forEach((b) => {
     b.addEventListener('click', () => {
       stopExamTimer();
+      const mcqId = b.dataset.returnMcqId || '';
+      const mcqIdx = Number(b.dataset.returnMcqIdx ?? -1);
+      const mcqTotal = Number(b.dataset.returnMcqTotal ?? 0);
+      const qObj = bank.find((x) => x.id === mcqId);
+      const modeName =
+        mcqSession.mode === 'exam'
+          ? 'Đề thi thử 20 câu'
+          : mcqSession.mode === 'wrong'
+            ? 'Ôn câu sai'
+            : 'Trắc nghiệm';
+      if (mcqId) {
+        state.bookReturnContext = {
+          kind: 'mcq',
+          mcqId,
+          mcqIdx,
+          mcqTotal,
+          mcqMode: mcqSession.mode,
+          label: mcqIdx >= 0 && mcqTotal > 0 ? `Câu ${mcqIdx + 1}/${mcqTotal}` : mcqId,
+          modeName,
+          snippet: qObj ? String(qObj.question || '').replace(/`/g, '').slice(0, 76) : '',
+          topicId: b.dataset.gotoBookTopic,
+        };
+      }
       state.topicId = b.dataset.gotoBookTopic;
       state.bookSubKind = 'topic';
       state.activeTab = 'book';
@@ -681,4 +717,29 @@ export function bindMcqView(state, bank, persist, rerender) {
       scrollTopInstant();
     });
   });
+
+  if (mcqSession.pendingFocus) {
+    const focusTarget = mcqSession.pendingFocus;
+    mcqSession.pendingFocus = null;
+    requestAnimationFrame(() => {
+      let card = null;
+      if (focusTarget.id) {
+        const cards = document.querySelectorAll('[data-mcq-card-id]');
+        for (const c of cards) {
+          if (c.dataset.mcqCardId === focusTarget.id) {
+            card = c;
+            break;
+          }
+        }
+      }
+      if (!card && focusTarget.idx >= 0) {
+        card = document.getElementById(`mcqCard-${focusTarget.idx}`);
+      }
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.add('is-return-focus');
+        setTimeout(() => card.classList.remove('is-return-focus'), 2400);
+      }
+    });
+  }
 }
