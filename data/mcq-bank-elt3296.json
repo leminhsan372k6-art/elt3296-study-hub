@@ -366,10 +366,10 @@
     "source": "Chương 1 · Phép toán số học Bash",
     "question": "Trong Bash, cách viết nào đúng để cộng hai biến nguyên `a=3` và `b=5` rồi gán kết quả `8` vào `sum`?",
     "options": [
-      "sum=\"$a+$b\"",
-      "sum=($a + $b)",
-      "sum=$((a + b))",
-      "sum=$a + $b"
+      "`sum=\"$a+$b\"`",
+      "`sum=($a + $b)`",
+      "`sum=$((a + b))`",
+      "`sum=$a + $b`"
     ],
     "answer": 2,
     "explain": "Cú pháp mở rộng số học chuẩn POSIX trong Bash là `$(( biểu_thức ))`. Viết `sum=\"$a+$b\"` chỉ tạo chuỗi ký tự `\"3+5\"`, còn `sum=$a + $b` bị lỗi cú pháp do dấu cách."
@@ -1835,7 +1835,7 @@
     "tag": "extended",
     "type": "concept",
     "source": "Chương 4 · Bẫy Deadlock khi gọi đệ quy hoặc join đang giữ Mutex",
-    "question": "Trong bài `CR-41` (Fibonacci Memoization + 2 luồng) hoặc `CR-47` (LCS Memoization + 2 luồng), điều gì xảy ra nếu luồng giữ khóa `pthread_mutex_lock(&mtx)` trong lúc gọi đệ quy hoặc trong lúc gọi `pthread_join()` chờ luồng con?",
+    "question": "Trong chương trình đa luồng có đệ quy (ví dụ Fibonacci hoặc LCS dùng Memoization + 2 luồng), điều gì xảy ra nếu một luồng giữ khóa `pthread_mutex_lock(&mtx)` trong lúc gọi đệ quy hoặc trong lúc gọi `pthread_join()` chờ luồng con?",
     "options": [
       "Chỉ làm kết quả sai 1 đơn vị",
       "Chương trình chạy nhanh gấp đôi",
@@ -2115,7 +2115,7 @@
       "Định luật Gustafson chứng minh tăng số CPU luôn làm chương trình chậm đi"
     ],
     "answer": 2,
-    "explain": "Amdahl giả định kích thước bài toán cố định (fixed-size speedup), còn Gustafson xét bài toán mở rộng theo số lõi (scaled speedup) — giải thích vì sao siêu máy tính hàng triệu lõi vẫn rất hiệu quả."
+    "explain": "Amdahl giả định kích thước bài toán cố định (fixed-size speedup), còn Gustafson xét bài toán mở rộng theo số lõi (scaled speedup) — giải thích vì sao siêu máy tính hàng triệu lõi vẫn rất hiệu quả. (Lưu ý: Slide 17 APT05 viết ký hiệu $S(N) = N - p(N - 1)$ với cùng ý nghĩa hệ số đứng trước $(N - 1)$ là tỉ lệ phần tuần tự.)"
   },
   {
     "id": "MCQ-125",
@@ -2650,7 +2650,7 @@
     "topicId": "7-6",
     "tag": "extended",
     "type": "concept",
-    "source": "Chương 7 · Giới hạn kiểu long long cho Fibonacci (CR-41)",
+    "source": "Chương 7 · Giới hạn kiểu long long cho Fibonacci (Slide APT07)",
     "question": "Số Fibonacci thứ $n$ lớn nhất vẫn lưu vừa không tràn trong kiểu `long long` có dấu 64-bit (giá trị tối đa $\\approx 9.22 \\times 10^{18}$) là tại $n$ bằng bao nhiêu?",
     "options": [
       "$n = 40$",
@@ -2659,7 +2659,7 @@
       "$n = 50$"
     ],
     "answer": 1,
-    "explain": "$F(92) \\approx 7.54 \\times 10^{18} < 2^{63} - 1$, còn $F(93) \\approx 1.22 \\times 10^{19}$ đã vượt `LLONG_MAX`. Đó là lý do ràng buộc của `CR-41` là `0 <= n <= 92`."
+    "explain": "$F(92) \\approx 7.54 \\times 10^{18} < 2^{63} - 1$, còn $F(93) \\approx 1.22 \\times 10^{19}$ đã vượt `LLONG_MAX`. Trong Slide 12 APT07, ví dụ Fibonacci Memoization cũng khai báo `long long memo[91];` (giả sử `n <= 90`) để an toàn không bị tràn kiểu 64-bit."
   },
   {
     "id": "MCQ-157",
@@ -2803,8 +2803,8 @@
     "topicId": "7-11",
     "tag": "extended",
     "type": "concept",
-    "source": "Chương 7 · Song song hóa 0/1 Knapsack theo tầng trọng lượng (CR-46)",
-    "question": "Trong bài `CR-46` (song song hóa DP 0/1 Knapsack bằng `T` luồng), vì sao ta dùng 2 mảng `dp_prev[0..W]` và `dp_cur[0..W]` tách biệt thay vì sửa tại chỗ trên 1 mảng `dp[]`?",
+    "source": "Chương 7 · Song song hóa 0/1 Knapsack theo tầng trọng lượng",
+    "question": "Khi song song hóa bài toán DP 0/1 Knapsack bằng `T` luồng, vì sao ta nên dùng 2 mảng `dp_prev[0..W]` và `dp_cur[0..W]` tách biệt thay vì sửa tại chỗ trên 1 mảng `dp[]`?",
     "options": [
       "Vì ở hàng `i`, mọi ô `dp_cur[w]` chỉ đọc từ hàng trước `dp_prev[w]` và `dp_prev[w - w_i]` (chỉ đọc) nên cả `W + 1` trạng thái hoàn toàn độc lập để `T` luồng tính song song không race condition",
       "Vì C không cho phép sửa mảng 1 chiều trong đa luồng",
@@ -2846,7 +2846,7 @@
       "Độ dài 5, chuỗi `\"ABCDE\"`"
     ],
     "answer": 2,
-    "explain": "Hai chuỗi có 2 LCS độ dài 4 là `\"ACDE\"` và `\"ACBE\"` (không có `\"ABDE\"` vì `'B'` đứng sau `'D'` trong `X`). Theo quy tắc tại `(3,4)` (`D` vs `D` khớp, `(2,3)` `C` vs `C` khớp, `(1,1)` `A` vs `A` khớp), truy vết chuẩn trả về `\"ACDE\"`."
+    "explain": "Với `X = \"ACDBE\"` và `Y = \"ABCDE\"`, hai chuỗi có duy nhất 1 LCS độ dài 4 là `\"ACDE\"` (`\"ABDE\"` không phải dãy con của `X` vì `'B'` đứng sau `'D'` trong `X`, còn `\"ACBE\"` không phải dãy con của `Y` vì `'B'` đứng trước `'C'` trong `Y`). Truy vết chuẩn từ `(5,5)`: khớp `'E'` → `(4,4)` có `dp[3][4]=3 > dp[4][3]=2` nên đi lên `(3,4)` → khớp `'D'`, `'C'` → `(1,2)` đi trái `(1,1)` → khớp `'A'` → thu được `\"ACDE\"`."
   },
   {
     "id": "MCQ-168",
