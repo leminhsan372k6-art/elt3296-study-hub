@@ -30,7 +30,7 @@ function downloadTextFile(filename, content, mime = 'text/plain;charset=utf-8') 
 async function boot() {
   let mcqBank = [];
   try {
-    const res = await fetch('./data/mcq-bank-elt3296.json?v=21');
+    const res = await fetch('./data/mcq-bank-elt3296.json?v=22');
     if (res.ok) mcqBank = await res.json();
   } catch (err) {
     console.error('Failed to load MCQ bank:', err);
