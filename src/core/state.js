@@ -1,6 +1,7 @@
 import { idbReadState, idbWriteStateDebounced, requestDurableStorage } from './storage.js';
 
 const STORAGE_KEY = 'elt3296.studio.v1';
+const MCQ_OPTIONS_VERSION = 2; // Bump when mcq-bank-elt3296.json option indices change
 export const VALID_THEMES = ['white-titanium', 'natural-titanium', 'desert-titanium', 'black-titanium'];
 
 function loadLocalSaved() {
@@ -74,7 +75,11 @@ function hydrateStateFromData(state, saved, defaultTopicId) {
 
   if (Array.isArray(saved.wrongMcqIds)) state.wrongMcqIds = new Set(saved.wrongMcqIds);
   if (Array.isArray(saved.mcqMasteredIds)) state.mcqMasteredIds = new Set(saved.mcqMasteredIds);
-  if (saved.mcqPracticePicks && typeof saved.mcqPracticePicks === 'object') state.mcqPracticePicks = { ...saved.mcqPracticePicks };
+  if (saved.mcqOptionsVersion === MCQ_OPTIONS_VERSION && saved.mcqPracticePicks && typeof saved.mcqPracticePicks === 'object') {
+    state.mcqPracticePicks = { ...saved.mcqPracticePicks };
+  } else {
+    state.mcqPracticePicks = {};
+  }
   if (Array.isArray(saved.mcqExamHistory)) state.mcqExamHistory = saved.mcqExamHistory.slice(0, 30);
   if (Array.isArray(saved.mockExamHistory)) state.mockExamHistory = saved.mockExamHistory.slice(0, 20);
 
@@ -144,6 +149,7 @@ export function createAppState(defaultTopicId = '1-1') {
     state.lastSavedAt = now;
     return {
       schemaVersion: 2,
+      mcqOptionsVersion: MCQ_OPTIONS_VERSION,
       updatedAt: now,
       theme: state.theme,
       activeTab: state.activeTab,
@@ -264,7 +270,8 @@ export function createAppState(defaultTopicId = '1-1') {
     if (localEmpty || idbTs > localTs) {
       hydrateStateFromData(state, idbData, defaultTopicId);
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(idbData));
+        const sanitized = idbData.mcqOptionsVersion === MCQ_OPTIONS_VERSION ? idbData : serializeState();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(sanitized));
       } catch {
         /* ignore */
       }

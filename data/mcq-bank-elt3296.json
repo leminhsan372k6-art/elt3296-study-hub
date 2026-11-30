@@ -196,12 +196,12 @@
     "source": "Chương 1 · Kiến trúc Linux",
     "question": "Trong kiến trúc phân lớp của Linux, chương trình người dùng (User space) tương tác với phần cứng và dịch vụ của nhân (Kernel space) thông qua giao diện nào?",
     "options": [
-      "Lời gọi hệ thống (System Calls) và thư viện chuẩn C (glibc)",
-      "Ghi trực tiếp vào thanh ghi điều khiển phần cứng ở Ring 0",
       "Trình duyệt web tích hợp sẵn trong nhân",
-      "Chỉ thông qua biến môi trường PATH"
+      "Lời gọi hệ thống (System Calls) và thư viện chuẩn C (glibc)",
+      "Chỉ thông qua biến môi trường PATH",
+      "Ghi trực tiếp vào thanh ghi điều khiển phần cứng ở Ring 0"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "Tiến trình User space không được truy cập phần cứng trực tiếp mà phải đi qua System Call Interface (như `open`, `read`, `fork`) hoặc các hàm thư viện C bọc bên trên system call."
   },
   {
@@ -214,8 +214,8 @@
     "question": "Chuỗi quyền `-rwxr-xr--` hiển thị bởi lệnh `ls -l` tương ứng với giá trị quyền bát phân (octal) nào?",
     "options": [
       "754",
-      "644",
       "755",
+      "644",
       "764"
     ],
     "answer": 0,
@@ -230,12 +230,12 @@
     "source": "Chương 1 · Quyền thư mục",
     "question": "Đối với một THƯ MỤC trong Linux, quyền thực thi `x` (execute) có ý nghĩa gì?",
     "options": [
-      "Cho phép đi vào thư mục (`cd`) và truy cập các mục bên trong nếu biết tên",
+      "Không có tác dụng gì vì thư mục không phải chương trình",
       "Cho phép chạy thư mục như một tệp nhị phân thực thi",
-      "Cho phép xóa mọi tệp trong toàn bộ ổ đĩa",
-      "Không có tác dụng gì vì thư mục không phải chương trình"
+      "Cho phép đi vào thư mục (`cd`) và truy cập các mục bên trong nếu biết tên",
+      "Cho phép xóa mọi tệp trong toàn bộ ổ đĩa"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "Với thư mục: `r` cho phép liệt kê tên mục (`ls`), `w` cho phép tạo/xóa/đổi tên mục bên trong, và `x` (search bit) cho phép đi qua/chuyển vào thư mục (`cd`) và truy xuất inode của các tệp con."
   },
   {
@@ -264,12 +264,12 @@
     "source": "Chương 1 · Chuyển hướng I/O",
     "question": "Sự khác nhau cơ bản giữa toán tử `>` và `>>` trong Bash shell là gì?",
     "options": [
-      "`>` ghi đè (cắt cụt nội dung cũ) vào tệp đích; `>>` ghi nối tiếp vào cuối tệp đích",
-      "`>` chuyển hướng stderr; `>>` chuyển hướng stdin",
+      "`>` truyền dữ liệu qua pipe; `>>` tạo tiến trình nền",
       "`>` chỉ dùng cho tệp nhị phân; `>>` chỉ dùng cho tệp văn bản",
-      "`>` truyền dữ liệu qua pipe; `>>` tạo tiến trình nền"
+      "`>` chuyển hướng stderr; `>>` chuyển hướng stdin",
+      "`>` ghi đè (cắt cụt nội dung cũ) vào tệp đích; `>>` ghi nối tiếp vào cuối tệp đích"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "Toán tử `>` mở tệp với cờ `O_WRONLY | O_CREAT | O_TRUNC` (xóa nội dung cũ), còn `>>` mở tệp với `O_WRONLY | O_CREAT | O_APPEND` (ghi nối vào cuối)."
   },
   {
@@ -281,12 +281,12 @@
     "source": "Chương 1 · Chuyển hướng stdout & stderr",
     "question": "Lệnh nào ghi cả đầu ra chuẩn (stdout) lẫn đầu ra lỗi (stderr) của `./app` vào cùng một tệp `out.log`?",
     "options": [
+      "./app | out.log",
       "./app > out.log 2>&1",
       "./app 2>&1 > out.log",
-      "./app < out.log 2>&1",
-      "./app | out.log"
+      "./app < out.log 2>&1"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "Thứ tự chuyển hướng trong Bash đọc từ trái sang phải: `> out.log` trỏ FD 1 vào `out.log` trước, sau đó `2>&1` sao chép FD 1 sang FD 2 nên cả hai cùng ghi vào `out.log`. Nếu viết ngược `2>&1 > out.log`, FD 2 vẫn trỏ ra màn hình cũ!"
   },
   {
@@ -298,12 +298,12 @@
     "source": "Chương 1 · Lab 1 grep & sed",
     "question": "Lệnh nào trích xuất duy nhất dòng thứ 3 của tệp `Hello.txt` và đếm số từ trên dòng đó?",
     "options": [
-      "sed -n '3p' Hello.txt | wc -w",
-      "sed '3p' Hello.txt | wc -l",
       "grep -n 3 Hello.txt | wc -c",
-      "cat -3 Hello.txt | wc -w"
+      "cat -3 Hello.txt | wc -w",
+      "sed -n '3p' Hello.txt | wc -w",
+      "sed '3p' Hello.txt | wc -l"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "`sed -n '3p' Hello.txt` tắt in mặc định (`-n`) và chỉ in dòng 3 (`3p`), sau đó pipe sang `wc -w` để đếm số từ. Nếu thiếu `-n`, `sed '3p'` sẽ in toàn bộ tệp và lặp lại dòng 3 hai lần!"
   },
   {
@@ -315,12 +315,12 @@
     "source": "Chương 1 · Dấu nháy trong Bash",
     "question": "Cho `X=42`. Hai lệnh `echo \"$X\"` và `echo '$X'` lần lượt in ra màn hình kết quả nào?",
     "options": [
-      "42 và $X",
       "$X và 42",
       "42 và 42",
-      "\"42\" và '$X'"
+      "\"42\" và '$X'",
+      "42 và $X"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "Dấu nháy kép `\"...\"` cho phép mở rộng biến (`$X` → `42`), còn dấu nháy đơn `'...'` giữ nguyên mọi ký tự theo nghĩa đen nên in đúng chuỗi `$X`."
   },
   {
@@ -350,8 +350,8 @@
     "question": "Khi gọi script `./test.sh \"New York\" Hanoi`, điểm khác biệt quan trọng giữa `\"$@\"` và `\"$*\"` là gì?",
     "options": [
       "`\"$@\"` giữ nguyên 2 đối số tách biệt (`\"New York\"` và `\"Hanoi\"`), còn `\"$*\"` gộp tất cả thành 1 chuỗi duy nhất",
-      "`\"$@\"` chỉ lấy đối số cuối cùng, còn `\"$*\"` lấy đối số đầu tiên",
       "`\"$@\"` xóa hết khoảng trắng, còn `\"$*\"` giữ nguyên từng phần tử",
+      "`\"$@\"` chỉ lấy đối số cuối cùng, còn `\"$*\"` lấy đối số đầu tiên",
       "Hai ký hiệu hoàn toàn giống nhau trong mọi ngữ cảnh"
     ],
     "answer": 0,
@@ -366,12 +366,12 @@
     "source": "Chương 1 · Phép toán số học Bash",
     "question": "Trong Bash, cách viết nào đúng để cộng hai biến nguyên `a=3` và `b=5` rồi gán kết quả `8` vào `sum`?",
     "options": [
-      "sum=$((a + b))",
-      "sum=$a + $b",
       "sum=\"$a+$b\"",
-      "sum=($a + $b)"
+      "sum=($a + $b)",
+      "sum=$((a + b))",
+      "sum=$a + $b"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "Cú pháp mở rộng số học chuẩn POSIX trong Bash là `$(( biểu_thức ))`. Viết `sum=\"$a+$b\"` chỉ tạo chuỗi ký tự `\"3+5\"`, còn `sum=$a + $b` bị lỗi cú pháp do dấu cách."
   },
   {
@@ -383,12 +383,12 @@
     "source": "Chương 1 · So sánh trong Bash",
     "question": "Trong câu lệnh điều kiện `if [ ... ]` của Bash, cặp toán tử nào dùng để so sánh SỐ NGUYÊN (lớn hơn hoặc bằng, nhỏ hơn)?",
     "options": [
-      "-ge và -lt",
       ">= và <",
       "== và !=",
+      "-ge và -lt",
       "-s và -f"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "Trong `[ ... ]` (lệnh `test`), so sánh số nguyên dùng `-eq, -ne, -gt, -ge, -lt, -le`. Ký hiệu `>` và `<` bên trong `[ ... ]` lại bị hiểu nhầm là chuyển hướng tệp nếu không escape hoặc không dùng `(( ... ))`."
   },
   {
@@ -400,12 +400,12 @@
     "source": "Chương 1 · Kiểm tra tệp trong Bash",
     "question": "Biểu thức điều kiện `[ -f \"$path\" ]` và `[ -d \"$path\" ]` trong Bash lần lượt kiểm tra điều gì?",
     "options": [
+      "`-f` kiểm tra liên kết cứng; `-d` kiểm tra thiết bị khối",
       "`-f` kiểm tra là tệp thường (regular file); `-d` kiểm tra là thư mục (directory)",
       "`-f` kiểm tra tệp có thể ghi; `-d` kiểm tra tệp đã bị xóa",
-      "`-f` kiểm tra tệp rỗng; `-d` kiểm tra tệp có kích thước lớn hơn 0",
-      "`-f` kiểm tra liên kết cứng; `-d` kiểm tra thiết bị khối"
+      "`-f` kiểm tra tệp rỗng; `-d` kiểm tra tệp có kích thước lớn hơn 0"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "Các cờ kiểm tra tệp hay gặp trong Bash: `-e` (tồn tại), `-f` (tệp thường), `-d` (thư mục), `-r/-w/-x` (quyền đọc/ghi/thực thi), `-s` (tồn tại và kích thước > 0)."
   },
   {
@@ -418,12 +418,12 @@
     "question": "Đoạn Bash script sau in ra kết quả nào?",
     "code": "s=0\nfor i in 1 2 3 4; do\n    if [ $((i % 2)) -eq 0 ]; then\n        s=$((s + i))\n    fi\ndone\necho $s",
     "options": [
-      "6",
       "10",
-      "4",
-      "0"
+      "0",
+      "6",
+      "4"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "Vòng `for` duyệt `i` qua `1, 2, 3, 4`. Điều kiện `i % 2 == 0` chỉ đúng với `i = 2` và `i = 4`, nên `s = 2 + 4 = 6`."
   },
   {
@@ -436,12 +436,12 @@
     "question": "Nếu BỎ từ khóa `local` trong hàm `greet()` ở đoạn script sau thì hai dòng in ra là gì?",
     "code": "NAME=\"Bob\"\ngreet() {\n    NAME=$1\n    echo \"Hi $NAME\"\n}\ngreet \"Alice\"\necho \"$NAME\"",
     "options": [
-      "Hi Alice rồi đến Alice",
-      "Hi Alice rồi đến Bob",
       "Hi Bob rồi đến Bob",
-      "Báo lỗi biên dịch vì trùng tên biến"
+      "Hi Alice rồi đến Alice",
+      "Báo lỗi biên dịch vì trùng tên biến",
+      "Hi Alice rồi đến Bob"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "Trong Bash, biến khai báo bên trong hàm mặc định là TOÀN CỤC nếu không có `local`. Do đó `NAME=$1` ghi đè thẳng lên biến `NAME` bên ngoài thành `\"Alice\"`."
   },
   {
@@ -453,12 +453,12 @@
     "source": "Chương 1 · Vòng lặp until vs while",
     "question": "Điểm khác nhau giữa vòng lặp `while` và `until` trong Bash là gì?",
     "options": [
-      "`while` lặp khi điều kiện ĐÚNG (exit status = 0); `until` lặp khi điều kiện SAI (exit status != 0) cho tới khi đúng",
-      "`while` luôn chạy ít nhất 1 lần; `until` có thể không chạy lần nào",
       "`until` chỉ dùng cho chuỗi ký tự, không dùng cho số nguyên",
-      "Hai từ khóa hoàn toàn tương đương nhau"
+      "Hai từ khóa hoàn toàn tương đương nhau",
+      "`while` luôn chạy ít nhất 1 lần; `until` có thể không chạy lần nào",
+      "`while` lặp khi điều kiện ĐÚNG (exit status = 0); `until` lặp khi điều kiện SAI (exit status != 0) cho tới khi đúng"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "`while cmd` tiếp tục lặp chừng nào `cmd` trả về mã thoát 0 (đúng). Ngược lại `until cmd` lặp chừng nào `cmd` trả về khác 0 (sai) và dừng ngay khi `cmd` thành công."
   },
   {
@@ -470,12 +470,12 @@
     "source": "Chương 1 · Quy trình biên dịch GCC",
     "question": "Thứ tự 4 giai đoạn biên dịch một tệp mã nguồn C bằng GCC từ `.c` sang tệp thực thi là gì?",
     "options": [
+      "Hợp dịch → Tiền xử lý → Biên dịch → Liên kết",
       "Tiền xử lý (Preprocessing) → Biên dịch (Compilation) → Hợp dịch (Assembly) → Liên kết (Linking)",
       "Liên kết (Linking) → Tiền xử lý → Hợp dịch → Biên dịch",
-      "Biên dịch → Tiền xử lý → Liên kết → Hợp dịch",
-      "Hợp dịch → Tiền xử lý → Biên dịch → Liên kết"
+      "Biên dịch → Tiền xử lý → Liên kết → Hợp dịch"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "Chuỗi biên dịch GCC chuẩn: `.c` —(`-E` Preprocessing)→ `.i` —(`-S` Compilation)→ `.s` —(`-c` Assembly)→ `.o` —(Linking)→ tệp thực thi ELF."
   },
   {
@@ -487,12 +487,12 @@
     "source": "Chương 1 · Cờ GCC & GDB",
     "question": "Để biên dịch chương trình C có đầy đủ thông tin gỡ lỗi cho GDB và bật cảnh báo cơ bản, ta dùng cặp cờ GCC nào?",
     "options": [
-      "-g -Wall",
-      "-E -O3",
+      "-static -strip",
       "-S -c",
-      "-static -strip"
+      "-E -O3",
+      "-g -Wall"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "Cờ `-g` chèn bảng ký hiệu gỡ lỗi (debug symbols) giúp GDB ánh xạ từng dòng lệnh C và tên biến; `-Wall` bật các cảnh báo quan trọng giúp phát hiện sớm lỗi tiềm ẩn."
   },
   {
@@ -504,12 +504,12 @@
     "source": "Chương 1 · Memory Layout C",
     "question": "Xét hai biến trong C: `int g = 10;` khai báo ngoài hàm và `int *p = malloc(100);` trong `main()`. Lần lượt giá trị `g` và vùng nhớ 100 byte do `malloc` trả về nằm ở phân đoạn nào?",
     "options": [
-      "`g` nằm ở Initialized Data segment; vùng nhớ 100 byte nằm ở Heap",
       "`g` nằm ở BSS; vùng nhớ 100 byte nằm ở Stack",
+      "`g` nằm ở Initialized Data segment; vùng nhớ 100 byte nằm ở Heap",
       "Cả hai đều nằm ở Text segment",
       "`g` nằm ở Stack; vùng nhớ 100 byte nằm ở BSS"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "Biến toàn cục đã khởi tạo khác 0 (`g = 10`) nằm ở Initialized Data segment; vùng nhớ cấp phát bởi `malloc/calloc` nằm ở Heap (còn bản thân biến con trỏ cục bộ `p` nằm ở Stack)."
   },
   {
@@ -538,12 +538,12 @@
     "source": "Chương 1 · Valgrind Helgrind vs Memcheck",
     "question": "Công cụ nào của Valgrind chuyên dùng để phát hiện lỗi tranh chấp dữ liệu (data race) và nguy cơ deadlock trong chương trình đa luồng Pthreads?",
     "options": [
-      "Helgrind",
       "Memcheck",
       "Cachegrind",
-      "Massif"
+      "Massif",
+      "Helgrind"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "Trong bộ công cụ Valgrind (Slide APT04): `memcheck` phát hiện rò rỉ/truy cập bộ nhớ sai, còn `helgrind` (`valgrind --tool=helgrind ./prog`) chuyên phát hiện data race và sai thứ tự khóa mutex ở chương trình đa luồng."
   },
   {
@@ -555,12 +555,12 @@
     "source": "Chương 1 · Lệnh Linux cơ bản",
     "question": "Lệnh `grep -ow \"course\" Hello.txt | wc -l` dùng để làm gì?",
     "options": [
-      "Đếm tổng số lần xuất hiện chính xác của từ độc lập \"course\" trong Hello.txt (kể cả khi xuất hiện nhiều lần trên cùng 1 dòng)",
+      "Đếm tổng số ký tự của tệp Hello.txt",
       "Đếm số dòng KHÔNG chứa từ \"course\" trong Hello.txt",
-      "Xóa tất cả các từ \"course\" khỏi Hello.txt",
-      "Đếm tổng số ký tự của tệp Hello.txt"
+      "Đếm tổng số lần xuất hiện chính xác của từ độc lập \"course\" trong Hello.txt (kể cả khi xuất hiện nhiều lần trên cùng 1 dòng)",
+      "Xóa tất cả các từ \"course\" khỏi Hello.txt"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "Cờ `-o` (`--only-matching`) in mỗi lần khớp ra một dòng riêng, cờ `-w` khớp nguyên từ độc lập. Khi nối pipe qua `wc -l`, ta đếm chính xác tổng số lần xuất hiện của từ đó thay vì chỉ đếm số dòng."
   },
   {
@@ -572,12 +572,12 @@
     "source": "Chương 1 · Độ dài chuỗi Bash",
     "question": "Cho `STR=\"Linux OS\"`. Lệnh `echo ${#STR}` in ra giá trị nào?",
     "options": [
-      "8",
-      "7",
+      "1",
       "2",
-      "1"
+      "7",
+      "8"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "Cú pháp `${#STR}` trả về tổng số ký tự của chuỗi `STR`, bao gồm cả dấu cách ở giữa (`L-i-n-u-x- -O-S` = 8 ký tự)."
   },
   {
@@ -642,8 +642,8 @@
     "code": "int fd = open(\"log.bin\", O_WRONLY);\nlseek(fd, ___, SEEK_SET);\nwrite(fd, &rec, sizeof(rec));",
     "options": [
       "n * 48 (hoặc n * sizeof(rec))",
-      "n",
       "n + 48",
+      "n",
       "(n + 1) * 48"
     ],
     "answer": 0,
@@ -659,12 +659,12 @@
     "question": "Một tệp nhị phân chứa mảng `struct Student`, mỗi phần tử 64 byte. Để đọc phần tử thứ `i` (đánh số từ 0), hai chỗ trống cần điền lần lượt là gì?",
     "code": "int fd = open(\"student.dat\", O_RDONLY);\nstruct Student st;\nlseek(fd, ___(1)___, SEEK_SET);\n___(2)___(fd, &st, sizeof(st));",
     "options": [
-      "(1) i * sizeof(st) (hoặc i * 64) và (2) read",
       "(1) 0 và (2) read",
       "(1) i và (2) fread",
+      "(1) i * sizeof(st) (hoặc i * 64) và (2) read",
       "(1) i * sizeof(st) và (2) write"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "Để nhảy tới phần tử thứ `i` (0-based), phải dịch đúng `i * sizeof(st)` byte tính từ đầu tệp (`SEEK_SET`), sau đó dùng lời gọi hệ thống `read(fd, &st, sizeof(st))`."
   },
   {
@@ -676,12 +676,12 @@
     "source": "Chương 2 · Triết lý Linux",
     "question": "Phát biểu nào mô tả đúng triết lý 'Everything is a file' trong Linux?",
     "options": [
-      "Tệp thường, thư mục, thiết bị phần cứng, terminal, pipe và socket đều được trừu tượng hóa để thao tác thống nhất qua File Descriptor và read/write",
-      "Mọi chương trình trên Linux chỉ được phép lưu dữ liệu dưới dạng tệp văn bản `.txt`",
       "Nhân Linux không hỗ trợ thư mục mà lưu tất cả tệp chung một danh sách phẳng",
-      "Mọi tệp trong Linux đều nằm trong RAM và biến mất khi tắt máy"
+      "Tệp thường, thư mục, thiết bị phần cứng, terminal, pipe và socket đều được trừu tượng hóa để thao tác thống nhất qua File Descriptor và read/write",
+      "Mọi tệp trong Linux đều nằm trong RAM và biến mất khi tắt máy",
+      "Mọi chương trình trên Linux chỉ được phép lưu dữ liệu dưới dạng tệp văn bản `.txt`"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "Linux trừu tượng hóa tài nguyên hệ thống (tệp thường, terminal, pipe, socket, thiết bị) thành luồng byte truy cập qua cùng bộ API `open/read/write/close`."
   },
   {
@@ -693,12 +693,12 @@
     "source": "Chương 2 · Cây thư mục & Pathname",
     "question": "Mỗi thư mục trong hệ thống tệp Linux chứa tối thiểu 2 liên kết (entry) đặc biệt nào?",
     "options": [
-      "`.` (trỏ tới chính nó) và `..` (trỏ tới thư mục cha)",
-      "`/` (gốc) và `~` (home)",
       "`0` (stdin) và `1` (stdout)",
-      "`head` và `tail`"
+      "`head` và `tail`",
+      "`.` (trỏ tới chính nó) và `..` (trỏ tới thư mục cha)",
+      "`/` (gốc) và `~` (home)"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "Theo Slide APT02: mỗi thư mục là mảng liên kết ánh xạ tên tệp → inode và luôn có tối thiểu 2 mục là `.` (chính nó) và `..` (thư mục cha). Khi duyệt thư mục bằng `readdir()`, cần chú ý bỏ qua `.` và `..`."
   },
   {
@@ -710,12 +710,12 @@
     "source": "Chương 2 · System Calls vs stdio",
     "question": "Cặp phân biệt nào sau đây ĐÚNG giữa lời gọi hệ thống (System Calls) và thư viện chuẩn C (`stdio.h`)?",
     "options": [
+      "System Calls luôn nhanh hơn `stdio` khi đọc từng 1 byte",
       "System Calls dùng File Descriptor (`int`) với `open/read/write/lseek/close`; `stdio` dùng File Stream (`FILE*`) với `fopen/fread/fwrite/fseek/fclose`",
       "System Calls dùng `FILE*` có bộ đệm người dùng; `stdio` dùng `int fd` không bộ đệm",
-      "System Calls luôn nhanh hơn `stdio` khi đọc từng 1 byte",
       "`stdio` không gọi xuống System Calls mà đọc trực tiếp ổ cứng"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "`stdio` là lớp thư viện bậc cao xây trên System Calls, bổ sung vùng đệm ở User Space (Buffered I/O) và quản lý qua con trỏ `FILE*`, còn System Calls làm việc trực tiếp với số nguyên `int fd`."
   },
   {
@@ -727,12 +727,12 @@
     "source": "Chương 2 · Nguyên tắc cấp phát FD",
     "question": "Khi gọi `open()` thành công trong một tiến trình bình thường (chưa đóng FD 0, 1, 2 và chưa mở tệp nào khác), giá trị File Descriptor trả về được đảm bảo là số mấy?",
     "options": [
-      "3 (FD nguyên không âm nhỏ nhất còn trống)",
       "0",
+      "Một số ngẫu nhiên lớn hơn 1024",
       "1",
-      "Một số ngẫu nhiên lớn hơn 1024"
+      "3 (FD nguyên không âm nhỏ nhất còn trống)"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "Kernel Linux đảm bảo `open()` luôn trả về số nguyên không âm **nhỏ nhất chưa được sử dụng** trong bảng FD của tiến trình. Vì 0, 1, 2 đã mở sẵn nên tệp đầu tiên nhận `fd = 3`. Nếu lỗi, `open()` trả về `-1`."
   },
   {
@@ -761,12 +761,12 @@
     "source": "Chương 2 · Cờ O_APPEND & lseek",
     "question": "Một tệp đang chứa `\"ABC\"` được mở với `O_WRONLY | O_APPEND`. Sau đó chương trình gọi `lseek(fd, 0, SEEK_SET)` rồi `write(fd, \"X\", 1)`. Nội dung tệp lúc này là gì?",
     "options": [
+      "XABC",
       "ABCX",
       "XBC",
-      "XABC",
       "X"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "Khi tệp được mở với cờ `O_APPEND`, kernel tự động (nguyên tử) dời con trỏ ghi về cuối tệp trước MỌI thao tác `write()`, bất chấp trước đó bạn có gọi `lseek(fd, 0, SEEK_SET)` hay không!"
   },
   {
@@ -778,12 +778,12 @@
     "source": "Chương 2 · Giá trị trả về của read()",
     "question": "Lời gọi `ssize_t n = read(fd, buf, sizeof(buf));` trả về giá trị `0` có ý nghĩa gì?",
     "options": [
-      "Đã đọc tới cuối tệp (EOF — End of File)",
-      "Xảy ra lỗi đọc tệp",
       "Tệp bị khóa bởi tiến trình khác",
-      "Cần gọi `open()` lại ngay lập tức"
+      "Xảy ra lỗi đọc tệp",
+      "Cần gọi `open()` lại ngay lập tức",
+      "Đã đọc tới cuối tệp (EOF — End of File)"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "`read()` trả về `> 0`: số byte thực sự đọc được; `== 0`: đã chạm cuối tệp (EOF); `< 0` (`-1`): xảy ra lỗi."
   },
   {
@@ -795,12 +795,12 @@
     "source": "Chương 2 · Đọc dữ liệu nhị phân & byte '\\0'",
     "question": "Vì sao khi dùng `read(fd, buf, sizeof(buf))` để thống kê byte của một tệp nhị phân, KHÔNG ĐƯỢC dùng `strlen(buf)` để lấy số byte vừa đọc?",
     "options": [
-      "`read()` không tự thêm `'\\0'` và tệp nhị phân có thể chứa byte `0x00` (`'\\0'`) ngay giữa dữ liệu khiến `strlen` dừng sớm hoặc đọc tràn bộ đệm",
+      "`read()` luôn trả về chuỗi đã mã hóa Base64",
       "`strlen` chỉ chạy được trên Windows, không có trong `<string.h>` của Linux",
-      "`strlen` làm thay đổi con trỏ vị trí tệp (file offset)",
-      "`read()` luôn trả về chuỗi đã mã hóa Base64"
+      "`read()` không tự thêm `'\\0'` và tệp nhị phân có thể chứa byte `0x00` (`'\\0'`) ngay giữa dữ liệu khiến `strlen` dừng sớm hoặc đọc tràn bộ đệm",
+      "`strlen` làm thay đổi con trỏ vị trí tệp (file offset)"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "`read()` trả về trực tiếp số byte `n` đã đọc vào `buf`. Với dữ liệu nhị phân (hoặc văn bản chưa gắn `'\\0'`), phải duyệt đúng `for (int i = 0; i < n; i++)`."
   },
   {
@@ -812,12 +812,12 @@
     "source": "Chương 2 · Tham số whence của lseek()",
     "question": "Cách gọi `lseek()` nào dùng để lấy tổng kích thước (tính theo byte) của một tệp đang mở `fd`?",
     "options": [
-      "off_t size = lseek(fd, 0, SEEK_END);",
       "off_t size = lseek(fd, 0, SEEK_SET);",
       "off_t size = lseek(fd, 1, SEEK_CUR);",
+      "off_t size = lseek(fd, 0, SEEK_END);",
       "off_t size = lseek(fd, -1, SEEK_SET);"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "`lseek(fd, 0, SEEK_END)` dịch con trỏ tới cuối tệp và trả về vị trí mới tính từ đầu tệp — chính là kích thước byte của tệp. (Lưu ý: sau đó cần `lseek(fd, 0, SEEK_SET)` nếu muốn đọc lại từ đầu.)"
   },
   {
@@ -829,12 +829,12 @@
     "source": "Chương 2 · Lab 2 Bài 1b lseek",
     "question": "Tệp `Hello.txt` chứa `\"Hello! What is your name?\"`. Sau khi gọi `lseek(fd, 7, SEEK_SET)` rồi `read()`, chuỗi đọc được bắt đầu từ ký tự nào?",
     "options": [
-      "Ký tự `'W'` (`\"What is your name?\"`)",
+      "Ký tự `'h'` (`\"hat is your name?\"`)",
       "Ký tự `'!'` (`\"! What is your name?\"`)",
       "Ký tự `' '` (dấu cách trước `'W'`)",
-      "Ký tự `'h'` (`\"hat is your name?\"`)"
+      "Ký tự `'W'` (`\"What is your name?\"`)"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "Các byte 0..6 lần lượt là `H(0) e(1) l(2) l(3) o(4) !(5) ' '(6)`. Byte có offset `7` chính là chữ `'W'`, nên đọc tiếp sẽ thu được `\"What is your name?\"`."
   },
   {
@@ -846,12 +846,12 @@
     "source": "Chương 2 · Siêu dữ liệu stat()",
     "question": "Trong `struct stat st`, các macro `S_ISREG(st.st_mode)`, `S_ISDIR(st.st_mode)` và biểu thức `st.st_mode & 0777` lần lượt dùng để làm gì?",
     "options": [
-      "Kiểm tra tệp thường, kiểm tra thư mục, và lọc 9 bit quyền truy cập (rwx của owner/group/other)",
-      "Đổi quyền tệp, xóa thư mục, và lấy kích thước tệp",
+      "Kiểm tra tệp đang mở, tệp đang đóng, và số hiệu File Descriptor",
       "Lấy thời gian sửa đổi cuối, số hard link, và UID chủ sở hữu",
-      "Kiểm tra tệp đang mở, tệp đang đóng, và số hiệu File Descriptor"
+      "Đổi quyền tệp, xóa thư mục, và lấy kích thước tệp",
+      "Kiểm tra tệp thường, kiểm tra thư mục, và lọc 9 bit quyền truy cập (rwx của owner/group/other)"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "`st_mode` chứa cả loại tệp (các bit cao) và quyền truy cập (9 bit thấp). Macro `S_ISREG`/`S_ISDIR` kiểm tra loại tệp, còn phép AND bit `st.st_mode & 0777` lọc 9 bit quyền để in bằng `%03o`."
   },
   {
@@ -863,12 +863,12 @@
     "source": "Chương 2 · stat vs lstat vs fstat",
     "question": "Điểm khác nhau chính giữa 3 hàm `stat()`, `fstat()` và `lstat()` là gì?",
     "options": [
-      "`stat` nhận đường dẫn (theo dõi symlink); `lstat` nhận đường dẫn (lấy thông tin của chính symlink); `fstat` nhận File Descriptor `int fd` đã mở",
       "`stat` dùng cho thư mục; `fstat` dùng cho tệp thường; `lstat` dùng cho tệp lớn > 4GB",
       "`fstat` thuộc thư viện `stdio.h` nhận `FILE*`; còn `stat` nhận `int fd`",
+      "`stat` nhận đường dẫn (theo dõi symlink); `lstat` nhận đường dẫn (lấy thông tin của chính symlink); `fstat` nhận File Descriptor `int fd` đã mở",
       "Cả 3 hàm nhận tham số giống hệt nhau"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "`stat(path, &st)` đi theo liên kết mềm (symbolic link) tới tệp đích; `lstat(path, &st)` trả về metadata của chính bản thân symbolic link; còn `fstat(fd, &st)` lấy metadata từ một `fd` đã mở."
   },
   {
@@ -880,12 +880,12 @@
     "source": "Chương 2 · Duyệt thư mục <dirent.h>",
     "question": "Khi dùng `opendir(dir_path)` và `readdir(dir)` để thống kê các tệp trong thư mục `dir_path`, vì sao khi gọi `stat()` ta PHẢI ghép chuỗi `dir_path + \"/\" + de->d_name` thay vì truyền thẳng `de->d_name`?",
     "options": [
-      "Vì `de->d_name` chỉ chứa tên tệp ngắn chứ không chứa đường dẫn thư mục, nên nếu `dir_path` khác thư mục hiện tại `.` thì `stat(de->d_name)` sẽ không tìm thấy tệp",
-      "Vì `de->d_name` được mã hóa bằng số nguyên inode",
+      "Không cần ghép, `stat()` luôn tự biết thư mục của `opendir()`",
       "Vì `stat()` không chấp nhận chuỗi ngắn hơn 10 ký tự",
-      "Không cần ghép, `stat()` luôn tự biết thư mục của `opendir()`"
+      "Vì `de->d_name` được mã hóa bằng số nguyên inode",
+      "Vì `de->d_name` chỉ chứa tên tệp ngắn chứ không chứa đường dẫn thư mục, nên nếu `dir_path` khác thư mục hiện tại `.` thì `stat(de->d_name)` sẽ không tìm thấy tệp"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "`readdir()` chỉ trả về tên mục (`a.txt`), không chứa tiền tố thư mục (`dir06/a.txt`). Nếu không ghép thành `dir_path/d_name`, `stat()` sẽ tìm nhầm trong thư mục làm việc hiện tại (`cwd`) và báo lỗi `-1`."
   },
   {
@@ -899,8 +899,8 @@
     "options": [
       "Vì chương trình độc lập chạy trong tiến trình con; gọi `chdir()` chỉ đổi thư mục làm việc (CWD) của tiến trình con đó, khi con thoát thì CWD của Shell cha vẫn giữ nguyên",
       "Vì lệnh `cd` không được phép gọi lời gọi hệ thống `chdir()`",
-      "Vì `cd` cần quyền root UID = 0 mới đổi được thư mục",
-      "Vì hệ thống tệp Linux cấm tiến trình con truy cập thư mục cha"
+      "Vì hệ thống tệp Linux cấm tiến trình con truy cập thư mục cha",
+      "Vì `cd` cần quyền root UID = 0 mới đổi được thư mục"
     ],
     "answer": 0,
     "explain": "Thư mục làm việc hiện tại (CWD) là thuộc tính riêng trong PCB của từng tiến trình. Tiến trình con đổi CWD của nó không hề ảnh hưởng tới tiến trình Shell cha."
@@ -914,12 +914,12 @@
     "source": "Chương 2 · Lab 2 Bài 2 Buffered I/O vs Syscall",
     "question": "Khi sao chép một tệp 2 MB bằng cách đọc/ghi từng 1 byte, vì sao phiên bản dùng thư viện chuẩn C (`fgetc`/`fputc`) nhanh hơn rất nhiều so với gọi trực tiếp `read(..., 1)`/`write(..., 1)`?",
     "options": [
+      "`stdio` tự động nén tệp 2 MB xuống còn 2 KB",
       "`stdio` gom dữ liệu vào vùng đệm User Space (4KB–8KB) rồi mới gọi System Call 1 lần, giảm hàng trăm nghìn lần chuyển ngữ cảnh (Context Switch) sang Kernel Space",
-      "`fgetc`/`fputc` bỏ qua nhân hệ điều hành và ghi thẳng vào ổ cứng",
       "`read()` và `write()` tự động gọi `sleep()` sau mỗi byte",
-      "`stdio` tự động nén tệp 2 MB xuống còn 2 KB"
+      "`fgetc`/`fputc` bỏ qua nhân hệ điều hành và ghi thẳng vào ổ cứng"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "Mỗi lời gọi hệ thống tốn > 10.000 chu kỳ xung nhịp cho việc chuyển User ↔ Kernel mode (Slide APT02). Thư viện `stdio` dùng Buffered I/O gom hàng nghìn byte thành 1 syscall duy nhất nên `sys time` giảm hàng trăm lần."
   },
   {
@@ -932,9 +932,9 @@
     "question": "Khi xuất ra thiết bị terminal bằng `printf()`, trong trường hợp mặc định (line-buffered), bộ đệm stdout được tự động xả (flush) xuống lời gọi `write(1, ...)` khi nào?",
     "options": [
       "Khi gặp ký tự xuống dòng `'\\n'`, khi bộ đệm đầy, khi gọi `fflush(stdout)`, hoặc khi chương trình kết thúc bình thường",
+      "Chỉ khi chương trình gọi `_exit()`",
       "Ngay lập tức sau mỗi một ký tự bất kỳ",
-      "Chỉ khi người dùng nhấn Ctrl+C",
-      "Chỉ khi chương trình gọi `_exit()`"
+      "Chỉ khi người dùng nhấn Ctrl+C"
     ],
     "answer": 0,
     "explain": "Theo Slide APT02: `printf` tích lũy ký tự vào buffer của `stdout` và tự động gọi `fflush(stdout)` → `write(1, ...)` khi gặp `'\\n'` (với terminal), khi đầy buffer, hoặc lúc `exit()` (nhưng `_exit()` KHÔNG xả buffer stdio!)."
@@ -948,12 +948,12 @@
     "source": "Chương 2 · Cờ mmap() ghi sửa tại chỗ",
     "question": "Để dùng `mmap()` sửa trực tiếp nội dung tệp trên đĩa (ví dụ biến đổi XOR tại chỗ ở Câu 07), cần dùng cờ bảo vệ và cờ ánh xạ nào?",
     "options": [
-      "`open(..., O_RDWR)` kết hợp `PROT_READ | PROT_WRITE` và `MAP_SHARED`",
-      "`open(..., O_RDONLY)` kết hợp `PROT_WRITE` và `MAP_PRIVATE`",
       "`open(..., O_WRONLY)` kết hợp `PROT_READ | PROT_WRITE` và `MAP_PRIVATE`",
+      "`open(..., O_RDONLY)` kết hợp `PROT_WRITE` và `MAP_PRIVATE`",
+      "`open(..., O_RDWR)` kết hợp `PROT_READ | PROT_WRITE` và `MAP_SHARED`",
       "`open(..., O_RDWR)` kết hợp `PROT_READ` và `MAP_ANONYMOUS`"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "Muốn thay đổi trên vùng ánh xạ được ghi ngược xuống tệp trên đĩa, bắt buộc mở tệp `O_RDWR`, truyền `PROT_READ | PROT_WRITE` và `MAP_SHARED` (nếu dùng `MAP_PRIVATE`, thay đổi chỉ nằm ở bản sao riêng trên RAM và không ghi ra tệp)."
   },
   {
@@ -965,12 +965,12 @@
     "source": "Chương 2 · Bẫy mmap() với tệp rỗng",
     "question": "Điều gì xảy ra nếu ta gọi `mmap(NULL, 0, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0)` trên một tệp rỗng kích thước 0 byte?",
     "options": [
-      "`mmap()` thất bại và trả về `MAP_FAILED` (lỗi `EINVAL`), do đó phải kiểm tra `size == 0` trước khi gọi `mmap()`",
-      "`mmap()` tự động mở rộng tệp lên 4096 byte",
       "`mmap()` trả về con trỏ `NULL` hợp lệ và vẫn đọc bình thường",
-      "`mmap()` xóa tệp khỏi đĩa"
+      "`mmap()` thất bại và trả về `MAP_FAILED` (lỗi `EINVAL`), do đó phải kiểm tra `size == 0` trước khi gọi `mmap()`",
+      "`mmap()` xóa tệp khỏi đĩa",
+      "`mmap()` tự động mở rộng tệp lên 4096 byte"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "Chuẩn POSIX quy định tham số `length` của `mmap()` phải `> 0`; nếu truyền `0`, `mmap()` trả về `MAP_FAILED` (`(void*)-1`) với `errno = EINVAL`. Vì vậy với tệp 0 byte phải xử lý riêng không gọi `mmap()`."
   },
   {
@@ -982,12 +982,12 @@
     "source": "Chương 2 · File Hole với lseek",
     "question": "Một tệp rỗng (0 byte) được mở để ghi. Nếu gọi `lseek(fd, 8, SEEK_SET)` rồi `write(fd, \"A\", 1)`, kích thước `st_size` của tệp sẽ bằng bao nhiêu?",
     "options": [
+      "Lỗi vì không thể lseek vượt cuối tệp",
       "9 byte (tạo file hole gồm 8 byte 0 ở đầu và byte 'A' ở vị trí 8)",
       "1 byte",
-      "8 byte",
-      "Lỗi vì không thể lseek vượt cuối tệp"
+      "8 byte"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "Linux cho phép `lseek()` vượt quá cuối tệp hiện tại. Khi có thao tác `write()` ở vị trí 8 (ghi 1 byte), các byte ở giữa (0..7) được coi là byte 0 (file hole) và `st_size` trở thành `8 + 1 = 9` byte."
   },
   {
@@ -999,12 +999,12 @@
     "source": "Chương 2 · Đóng tệp close()",
     "question": "Điều gì nguy hiểm nếu một chương trình đa luồng gọi `close(fd)` hai lần liên tiếp trên cùng một biến `fd`?",
     "options": [
-      "Số hiệu `fd` có thể vừa được luồng khác tái sử dụng cho một tệp mới, khiến lần `close(fd)` thứ hai vô tình đóng nhầm tệp của luồng khác",
       "Nhân Linux tự động tắt nguồn máy tính",
+      "Không có tác hại nào vì `close()` luôn bỏ qua âm thầm",
       "Tệp trên đĩa bị xóa vĩnh viễn",
-      "Không có tác hại nào vì `close()` luôn bỏ qua âm thầm"
+      "Số hiệu `fd` có thể vừa được luồng khác tái sử dụng cho một tệp mới, khiến lần `close(fd)` thứ hai vô tình đóng nhầm tệp của luồng khác"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "Slide APT02 nhấn mạnh: \"Closing an already closed file is a recipe for disaster in threaded programs\" vì `open()` luôn cấp lại số FD nhỏ nhất còn trống nên luồng khác có thể nhận đúng số `fd` vừa đóng."
   },
   {
@@ -1086,12 +1086,12 @@
     "question": "Để tiến trình CHA in ra PID của tiến trình CON vừa được tạo bởi `fork()`, hai chỗ trống cần điền là gì?",
     "code": "pid_t pid = fork();\nif (___(1)___) {\n    printf(\"Child PID = %d\\n\", ___(2)___);\n}",
     "options": [
-      "(1) pid > 0 và (2) pid",
       "(1) pid == 0 và (2) pid",
+      "(1) pid > 0 và (2) pid",
       "(1) pid == 0 và (2) getppid()",
       "(1) pid < 0 và (2) getpid()"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "Nhánh tiến trình CHA tương ứng điều kiện `pid > 0`, và chính giá trị `pid` lúc này là PID của tiến trình con vừa tạo. (Nếu viết `pid == 0`, đó là tiến trình con và `pid` bằng 0!)"
   },
   {
@@ -1104,12 +1104,12 @@
     "question": "Hoàn thiện đoạn code để tiến trình cha đợi đúng tiến trình con vừa tạo kết thúc:",
     "code": "pid_t pid = fork();\nif (___(1)___) {\n    waitpid(___(2)___, NULL, 0);\n}",
     "options": [
-      "(1) pid > 0 và (2) pid",
-      "(1) pid == 0 và (2) pid",
       "(1) pid > 0 và (2) 0",
-      "(1) pid < 0 và (2) -1"
+      "(1) pid < 0 và (2) -1",
+      "(1) pid > 0 và (2) pid",
+      "(1) pid == 0 và (2) pid"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "Ở tiến trình cha (`pid > 0`), gọi `waitpid(pid, NULL, 0)` sẽ chặn cha cho đến khi đúng tiến trình con có mã định danh `pid` kết thúc và thu dọn zombie."
   },
   {
@@ -1121,12 +1121,12 @@
     "source": "Chương 3 · Hai trừu tượng của Process",
     "question": "Hệ điều hành cung cấp cho mỗi tiến trình hai ảo giác (abstraction) cốt lõi nào?",
     "options": [
+      "Tất cả tiến trình dùng chung một Stack duy nhất",
       "Luồng điều khiển logic riêng (Logical control flow) và không gian bộ nhớ riêng (Private address space)",
       "Ổ đĩa vật lý riêng và card mạng riêng",
-      "Quyền root tuyệt đối và không bao giờ bị ngắt",
-      "Tất cả tiến trình dùng chung một Stack duy nhất"
+      "Quyền root tuyệt đối và không bao giờ bị ngắt"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "Theo Slide APT03: Process tạo ra 2 trừu tượng là Logical control flow (tưởng như độc chiếm CPU) và Private memory (tưởng như độc chiếm RAM)."
   },
   {
@@ -1138,12 +1138,12 @@
     "source": "Chương 3 · Vòng đời 5 trạng thái tiến trình",
     "question": "Năm trạng thái cơ bản trong vòng đời một tiến trình (Slide APT03) gồm những trạng thái nào?",
     "options": [
-      "New, Ready, Running, Wait/Blocked, Terminated",
-      "Init, Compile, Link, Execute, Exit",
+      "Text, Data, BSS, Heap, Stack",
       "Fork, Exec, Pipe, Wait, Kill",
-      "Text, Data, BSS, Heap, Stack"
+      "Init, Compile, Link, Execute, Exit",
+      "New, Ready, Running, Wait/Blocked, Terminated"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "5 trạng thái vòng đời tiến trình: New (mới tạo) → Ready (sẵn sàng trong ready queue) ↔ Running (đang chạy trên CPU) → Wait/Blocked (chờ I/O hoặc sự kiện) → Terminated (kết thúc)."
   },
   {
@@ -1155,12 +1155,12 @@
     "source": "Chương 3 · Lab 3 Bài 2 Biến idata/istack sau fork()",
     "question": "Trước khi `fork()`, biến tĩnh `idata = 1000` và biến cục bộ `istack = 150`. Tiến trình con thay đổi `idata = 1500; istack = 200;` rồi thoát. Sau khi `wait()`, tiến trình cha in ra giá trị `idata` và `istack` bằng bao nhiêu?",
     "options": [
-      "`idata = 1000`, `istack = 150` (không đổi do cha và con có không gian địa chỉ riêng biệt / Copy-on-Write)",
+      "`idata = 1000`, `istack = 200` (chỉ biến stack đổi)",
       "`idata = 1500`, `istack = 200` (cả hai đều đổi)",
-      "`idata = 1500`, `istack = 150` (chỉ biến tĩnh đổi)",
-      "`idata = 1000`, `istack = 200` (chỉ biến stack đổi)"
+      "`idata = 1000`, `istack = 150` (không đổi do cha và con có không gian địa chỉ riêng biệt / Copy-on-Write)",
+      "`idata = 1500`, `istack = 150` (chỉ biến tĩnh đổi)"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "Sau `fork()`, cha và con có bản sao độc lập của Data, Heap và Stack (tối ưu bằng Copy-on-Write). Con sửa bất kỳ biến nào trong bộ nhớ của nó đều không ảnh hưởng tới biến của cha."
   },
   {
@@ -1189,12 +1189,12 @@
     "source": "Chương 3 · Bẫy cây tiến trình 2^k",
     "question": "Nếu viết `for (int i = 0; i < 3; i++) fork();` mà tiến trình con KHÔNG gọi `exit()`/`break`, tổng cộng sẽ có bao nhiêu tiến trình (tính cả cha ban đầu) tồn tại sau vòng lặp?",
     "options": [
-      "8 tiến trình ($2^3$)",
+      "6 tiến trình",
       "4 tiến trình ($3 + 1$)",
       "3 tiến trình",
-      "6 tiến trình"
+      "8 tiến trình ($2^3$)"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "Mỗi lần gọi `fork()`, mọi tiến trình hiện có đều nhân đôi: 1 → 2 → 4 → 8 tiến trình ($2^3$). Trong bài Fan-out `CR-11`, mỗi con bắt buộc phải `_exit(0)` ngay để chỉ sinh đúng `k` con cùng cấp."
   },
   {
@@ -1207,8 +1207,8 @@
     "question": "Khi một tiến trình gọi `execlp(\"ls\", \"ls\", NULL)` thành công, thành phần nào của tiến trình được GIỮ NGUYÊN và thành phần nào bị THAY THẾ?",
     "options": [
       "Giữ nguyên PID, các File Descriptor đang mở và ngữ cảnh tín hiệu; thay thế toàn bộ vùng nhớ Code (Text), Data, Heap, Stack",
-      "Tạo ra một PID mới hoàn toàn và giữ nguyên vùng nhớ Stack cũ",
       "Chỉ thay thế hàm `main()` còn giữ nguyên mọi biến toàn cục cũ",
+      "Tạo ra một PID mới hoàn toàn và giữ nguyên vùng nhớ Stack cũ",
       "Quay về câu lệnh ngay sau `execlp()` sau khi lệnh `ls` chạy xong"
     ],
     "answer": 0,
@@ -1223,12 +1223,12 @@
     "source": "Chương 3 · Các biến thể exec()",
     "question": "Trong họ hàm `exec` (`execl`, `execlp`, `execv`, `execvp`, `execve`), hai chữ cái `p` và `v` trong `execvp` có ý nghĩa gì?",
     "options": [
-      "`v` nhận danh sách đối số dạng mảng con trỏ `char *argv[]` kết thúc bằng `NULL`; `p` tự động tìm tệp thực thi trong biến môi trường `PATH`",
       "`v` chạy tiến trình ảo; `p` tạo đường ống pipe tự động",
+      "`v` nhận danh sách đối số dạng mảng con trỏ `char *argv[]` kết thúc bằng `NULL`; `p` tự động tìm tệp thực thi trong biến môi trường `PATH`",
       "`v` in thông tin verbose; `p` đặt mức ưu tiên priority",
       "`v` truyền biến môi trường; `p` chờ tiến trình cha"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "Quy tắc đặt tên họ `exec`: `l` (list đối số lẻ kết thúc bằng `NULL`), `v` (vector mảng `argv[]`), `p` (tìm theo `PATH` nên chỉ cần truyền `\"ls\"` thay vì `\"/bin/ls\"`), `e` (truyền mảng `envp[]` riêng)."
   },
   {
@@ -1240,12 +1240,12 @@
     "source": "Chương 3 · exit() vs _exit()",
     "question": "Tại sao trong tiến trình con sau `fork()`, người ta thường khuyến khích dùng `_exit()` thay vì `exit()` (đặc biệt khi trước `fork()` có dữ liệu chưa xả trong buffer `stdout`)?",
     "options": [
-      "`_exit()` là system call thoát ngay mà KHÔNG xả bộ đệm `stdio` kế thừa từ cha, tránh việc dữ liệu trong buffer bị in lặp 2 lần",
+      "`exit()` chỉ dùng được trong chương trình đa luồng",
       "`exit()` không trả về được mã thoát cho `waitpid()`",
       "`_exit()` tự động giải phóng tiến trình cha luôn",
-      "`exit()` chỉ dùng được trong chương trình đa luồng"
+      "`_exit()` là system call thoát ngay mà KHÔNG xả bộ đệm `stdio` kế thừa từ cha, tránh việc dữ liệu trong buffer bị in lặp 2 lần"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "`exit()` là hàm thư viện C sẽ flush mọi buffer `stdio` trước khi thoát. Nếu cha có dữ liệu nằm trong buffer `stdout` chưa gặp `'\\n'` trước `fork()`, con gọi `exit()` sẽ xả bản sao buffer đó gây in đúp. `_exit()` thoát thẳng ở mức kernel."
   },
   {
@@ -1259,8 +1259,8 @@
     "options": [
       "4 (vì chỉ giữ 8 bit thấp: `260 & 0xFF = 260 % 256 = 4`)",
       "260",
-      "255",
-      "-1"
+      "-1",
+      "255"
     ],
     "answer": 0,
     "explain": "Mã thoát truyền qua `exit`/`_exit` chỉ giữ đúng 8 bit thấp (`0..255`). `260 % 256 = 4`. Đó là lý do các bài như `CR-09` và `CR-16` phải lấy modulo `200`!"
@@ -1274,12 +1274,12 @@
     "source": "Chương 3 · Các macro kiểm tra status của waitpid()",
     "question": "Để kiểm tra xem một tiến trình con có bị kết thúc bởi tín hiệu `SIGKILL` hay không, tiến trình cha dùng cặp macro nào trên biến `status` của `waitpid()`?",
     "options": [
-      "`WIFSIGNALED(status) && WTERMSIG(status) == SIGKILL`",
-      "`WIFEXITED(status) && WEXITSTATUS(status) == SIGKILL`",
       "`status == SIGKILL`",
-      "`WIFSTOPPED(status) && WEXITSTATUS(status) == 9`"
+      "`WIFSIGNALED(status) && WTERMSIG(status) == SIGKILL`",
+      "`WIFSTOPPED(status) && WEXITSTATUS(status) == 9`",
+      "`WIFEXITED(status) && WEXITSTATUS(status) == SIGKILL`"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "`WIFEXITED`/`WEXITSTATUS` dùng khi con tự thoát bình thường (`return`/`exit`/`_exit`). Khi con bị kết liễu bởi tín hiệu (như `SIGKILL`), `WIFSIGNALED(status)` trả về đúng và `WTERMSIG(status)` trả về số hiệu tín hiệu (`SIGKILL = 9`)."
   },
   {
@@ -1292,8 +1292,8 @@
     "question": "Tín hiệu nào sau đây KHÔNG THỂ bị tiến trình bắt (catch), chặn (block) hoặc bỏ qua (ignore) trong Linux?",
     "options": [
       "SIGKILL (9) và SIGSTOP",
-      "SIGINT (2) và SIGTERM (15)",
       "SIGUSR1 và SIGUSR2",
+      "SIGINT (2) và SIGTERM (15)",
       "SIGALRM (14) và SIGCHLD (17)"
     ],
     "answer": 0,
@@ -1308,12 +1308,12 @@
     "source": "Chương 3 · Hàm kill() với sig = 0",
     "question": "Trong C trên Linux, lời gọi `kill(pid, 0)` thực hiện tác vụ gì?",
     "options": [
-      "Không gửi tín hiệu nào mà chỉ kiểm tra xem tiến trình `pid` có tồn tại và có quyền gửi tín hiệu hay không",
       "Kết thúc ngay tiến trình `pid` giống `SIGKILL`",
       "Gửi tín hiệu `SIGINT` tới tiến trình `pid`",
-      "Đặt mã thoát của tiến trình `pid` về 0"
+      "Đặt mã thoát của tiến trình `pid` về 0",
+      "Không gửi tín hiệu nào mà chỉ kiểm tra xem tiến trình `pid` có tồn tại và có quyền gửi tín hiệu hay không"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "Slide APT03 ghi rõ: tham số `sig = 0` trong `kill(pid, 0)` dùng để kiểm tra sự tồn tại của tiến trình đích mà không gửi tín hiệu nào."
   },
   {
@@ -1325,12 +1325,12 @@
     "source": "Chương 3 · Signal Handler & volatile sig_atomic_t",
     "question": "Biến toàn cục dùng chung giữa hàm `main()` và hàm xử lý tín hiệu (signal handler) nên khai báo kiểu gì để đảm bảo an toàn?",
     "options": [
-      "`volatile sig_atomic_t`",
-      "`register int`",
       "`const char *`",
-      "`static double`"
+      "`static double`",
+      "`volatile sig_atomic_t`",
+      "`register int`"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "`volatile` ngăn trình biên dịch tối ưu hóa giữ giá trị biến trong thanh ghi (luôn đọc lại từ RAM), còn `sig_atomic_t` đảm bảo phép đọc/ghi biến là nguyên tử không bị tín hiệu ngắt giữa chừng."
   },
   {
@@ -1342,12 +1342,12 @@
     "source": "Chương 3 · Tránh race condition khi cài handler trước fork",
     "question": "Nếu tiến trình con cần gửi tín hiệu `SIGUSR1` báo hoàn tất cho tiến trình cha, cha nên đăng ký signal handler cho `SIGUSR1` ở thời điểm nào?",
     "options": [
-      "TRƯỚC khi gọi `fork()` để tránh trường hợp con chạy nhanh gửi tín hiệu trước khi cha kịp cài handler (mặc định sẽ làm chết tiến trình cha)",
-      "SAU khi cha gọi `waitpid()` xong",
       "Bên trong nhánh `if (pid == 0)` của tiến trình con",
-      "Thời điểm nào cũng được vì tín hiệu luôn chờ sẵn 1 giây"
+      "Thời điểm nào cũng được vì tín hiệu luôn chờ sẵn 1 giây",
+      "SAU khi cha gọi `waitpid()` xong",
+      "TRƯỚC khi gọi `fork()` để tránh trường hợp con chạy nhanh gửi tín hiệu trước khi cha kịp cài handler (mặc định sẽ làm chết tiến trình cha)"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "Hành động mặc định của `SIGUSR1` là **Terminate** (chấm dứt tiến trình). Nếu cha gọi `fork()` trước rồi mới đăng ký handler, con có thể chạy trước và gửi `SIGUSR1` làm chết tiến trình cha ngay lập tức!"
   },
   {
@@ -1359,12 +1359,12 @@
     "source": "Chương 3 · Cấu tạo đường ống pipe()",
     "question": "Sau lời gọi `int p[2]; pipe(p);`, vai trò của `p[0]` và `p[1]` lần lượt là gì?",
     "options": [
-      "`p[0]` là đầu đọc (read end), `p[1]` là đầu ghi (write end)",
       "`p[0]` là đầu ghi (write end), `p[1]` là đầu đọc (read end)",
-      "Cả `p[0]` và `p[1]` đều dùng để đọc/ghi hai chiều tùy ý",
-      "`p[0]` lưu PID cha, `p[1]` lưu PID con"
+      "`p[0]` là đầu đọc (read end), `p[1]` là đầu ghi (write end)",
+      "`p[0]` lưu PID cha, `p[1]` lưu PID con",
+      "Cả `p[0]` và `p[1]` đều dùng để đọc/ghi hai chiều tùy ý"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "Mẹo dễ nhớ: giống STDIN (`0`) để đọc và STDOUT (`1`) để ghi — trong `pipe(p)`, `p[0]` luôn là đầu đọc và `p[1]` luôn là đầu ghi. Pipe ẩn danh là kênh **một chiều (unidirectional)**."
   },
   {
@@ -1376,12 +1376,12 @@
     "source": "Chương 3 · Bẫy quên đóng đầu ghi p[1]",
     "question": "Cha gửi dữ liệu cho con qua `pipe(p)`, sau khi ghi xong cha gọi `close(p[1])`. Tuy nhiên tiến trình con lại QUÊN gọi `close(p[1])` trước khi vòng lặp `while (read(p[0], ...) > 0)`. Điều gì xảy ra?",
     "options": [
-      "Tiến trình con bị treo (block) vĩnh viễn ở `read()` sau khi đọc hết dữ liệu vì vẫn còn 1 FD trỏ tới đầu ghi `p[1]` (chính là của con) nên không bao giờ nhận EOF",
-      "Con nhận EOF ngay lập tức và thoát bình thường",
+      "Dữ liệu trong pipe bị đảo ngược thứ tự",
       "Hàm `read()` trả về `-1` với lỗi `EPIPE`",
-      "Dữ liệu trong pipe bị đảo ngược thứ tự"
+      "Tiến trình con bị treo (block) vĩnh viễn ở `read()` sau khi đọc hết dữ liệu vì vẫn còn 1 FD trỏ tới đầu ghi `p[1]` (chính là của con) nên không bao giờ nhận EOF",
+      "Con nhận EOF ngay lập tức và thoát bình thường"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "Đầu đọc `p[0]` chỉ trả về `0` (EOF) khi **TẤT CẢ** các bản sao FD của đầu ghi `p[1]` ở cả cha lẫn con đều đã đóng! Đây là lỗi treo chương trình phổ biến nhất khi lập trình `pipe`."
   },
   {
@@ -1394,9 +1394,9 @@
     "question": "Để tiến trình cha và tiến trình con trao đổi dữ liệu HAI CHIỀU an toàn bằng đường ống ẩn danh (như `CR-12` và Lab 3 Bài 5), ta cần tối thiểu bao nhiêu ống `pipe()`?",
     "options": [
       "2 ống `pipe()` riêng biệt (4 File Descriptor): một ống chiều Cha → Con và một ống chiều Con → Cha",
-      "1 ống `pipe()` duy nhất là đủ",
+      "Không thể dùng `pipe()` để giao tiếp giữa cha và con",
       "4 ống `pipe()` (8 File Descriptor)",
-      "Không thể dùng `pipe()` để giao tiếp giữa cha và con"
+      "1 ống `pipe()` duy nhất là đủ"
     ],
     "answer": 0,
     "explain": "Pipe ẩn danh trong POSIX chỉ truyền dữ liệu một chiều (half-duplex). Nếu cha và con cùng đọc/ghi trên 1 ống sẽ tự đọc nhầm dữ liệu của chính mình hoặc gây deadlock; do đó bắt buộc dùng 2 ống."
@@ -1410,12 +1410,12 @@
     "source": "Chương 3 · Thứ tự gọi pipe() và fork()",
     "question": "Để cha và con dùng chung được một đường ống ẩn danh, phải gọi `pipe(p)` và `fork()` theo thứ tự nào?",
     "options": [
-      "Gọi `pipe(p)` TRƯỚC rồi mới gọi `fork()` để con kế thừa hai đầu ống `p[0]`, `p[1]` của cha",
+      "Chỉ gọi `pipe(p)` trong tiến trình con",
       "Gọi `fork()` TRƯỚC rồi mỗi tiến trình tự gọi `pipe(p)` riêng",
-      "Thứ tự nào cũng được vì kernel tự nối tên biến `p`",
-      "Chỉ gọi `pipe(p)` trong tiến trình con"
+      "Gọi `pipe(p)` TRƯỚC rồi mới gọi `fork()` để con kế thừa hai đầu ống `p[0]`, `p[1]` của cha",
+      "Thứ tự nào cũng được vì kernel tự nối tên biến `p`"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "Anonymous pipe không có tên trên hệ thống tệp; cách duy nhất để hai tiến trình liên quan chia sẻ nó là tạo `pipe(p)` ở cha trước khi `fork()` để con kế thừa bảng FD."
   },
   {
@@ -1427,12 +1427,12 @@
     "source": "Chương 3 · Cơ chế hàm dup2(oldfd, newfd)",
     "question": "Lời gọi `dup2(p[1], STDOUT_FILENO)` thực hiện hành động gì?",
     "options": [
-      "Đóng `STDOUT_FILENO` (nếu đang mở) rồi sao chép đầu ghi `p[1]` sang vị trí FD `1`, khiến mọi dữ liệu in ra `stdout` sẽ chảy vào đường ống",
+      "Nối hai tệp `p[1]` và `STDOUT_FILENO` thành một tệp trên đĩa",
       "Đóng đầu ghi `p[1]` và chuyển hướng `p[1]` ra màn hình",
       "Tạo ra một tiến trình con mới có đầu ra là `p[1]`",
-      "Nối hai tệp `p[1]` và `STDOUT_FILENO` thành một tệp trên đĩa"
+      "Đóng `STDOUT_FILENO` (nếu đang mở) rồi sao chép đầu ghi `p[1]` sang vị trí FD `1`, khiến mọi dữ liệu in ra `stdout` sẽ chảy vào đường ống"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "`dup2(oldfd, newfd)` làm cho `newfd` trở thành bản sao trỏ cùng Open File Entry với `oldfd`. Sau `dup2(p[1], 1)`, ta thường `close(p[1])` cho gọn, và lệnh `exec` sau đó tự động ghi stdout vào pipe."
   },
   {
@@ -1444,12 +1444,12 @@
     "source": "Chương 3 · Pipe ẩn danh vs Named Pipe (FIFO)",
     "question": "Sự khác biệt chính về phạm vi sử dụng giữa Anonymous Pipe (`pipe()`) và Named Pipe (`mkfifo()`) là gì?",
     "options": [
-      "Anonymous Pipe chỉ dùng cho các tiến trình có quan hệ họ hàng (cha–con); Named Pipe có tên trong hệ thống tệp nên dùng được cho mọi tiến trình độc lập",
-      "Anonymous Pipe lưu trên đĩa cứng; Named Pipe nằm trong thanh ghi CPU",
+      "Anonymous Pipe truyền 2 chiều; Named Pipe chỉ truyền 1 chiều",
       "Named Pipe không thể dùng với `read()`/`write()`",
-      "Anonymous Pipe truyền 2 chiều; Named Pipe chỉ truyền 1 chiều"
+      "Anonymous Pipe chỉ dùng cho các tiến trình có quan hệ họ hàng (cha–con); Named Pipe có tên trong hệ thống tệp nên dùng được cho mọi tiến trình độc lập",
+      "Anonymous Pipe lưu trên đĩa cứng; Named Pipe nằm trong thanh ghi CPU"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "Slide APT03: Anonymous pipes chỉ dùng được giữa các tiến trình có quan hệ kế thừa FD (như cha và con), còn Named pipes (FIFO) có đường dẫn tệp nên hai tiến trình bất kỳ đều có thể mở và giao tiếp."
   },
   {
@@ -1461,12 +1461,12 @@
     "source": "Chương 3 · Mô hình Shell (Lab 3 Bài 4)",
     "question": "Tại sao một trình Shell (như Bash hay `myshell` trong Lab 3) phải dùng mô hình `fork() → exec() → waitpid()` thay vì tự gọi thẳng `exec()` để chạy lệnh `ls`?",
     "options": [
+      "Vì hàm `exec()` chỉ hoạt động khi được gọi từ tiến trình con",
       "Vì nếu Shell tự gọi `exec()`, chương trình `ls` sẽ ghi đè thay thế chính Shell khiến Shell biến mất ngay sau khi `ls` chạy xong",
       "Vì lệnh `ls` không thể chạy nếu PID nhỏ hơn 1000",
-      "Vì hàm `exec()` chỉ hoạt động khi được gọi từ tiến trình con",
       "Vì Shell không được phép sử dụng `STDOUT_FILENO`"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "Shell cha cần sống mãi trong vòng lặp đọc lệnh kế tiếp, nên nó `fork()` tạo con để con hy sinh bản thân cho `exec()`, còn cha gọi `waitpid()` chờ con hoàn thành rồi in dấu nhắc tiếp."
   },
   {
@@ -1531,9 +1531,9 @@
     "code": "pthread_t tid;\n___(1)___(___(2)___, NULL, worker, NULL);",
     "options": [
       "(1) pthread_create và (2) &tid",
+      "(1) fork và (2) &tid",
       "(1) pthread_create và (2) tid",
-      "(1) pthread_join và (2) &tid",
-      "(1) fork và (2) &tid"
+      "(1) pthread_join và (2) &tid"
     ],
     "answer": 0,
     "explain": "Nguyên mẫu là `int pthread_create(pthread_t *thread, const pthread_attr_t *attr, void *(*start_routine)(void *), void *arg);`. Tham số đầu tiên là con trỏ `&tid` để ghi lại Thread ID."
@@ -1548,12 +1548,12 @@
     "question": "Hoàn thiện đoạn code để luồng chính đợi luồng `worker` kết thúc trước khi in `\"Worker finished\"`:",
     "code": "pthread_t tid;\npthread_create(&tid, NULL, worker, NULL);\n___(1)___(___(2)___, NULL);\nprintf(\"Worker finished\\n\");",
     "options": [
-      "(1) pthread_join và (2) tid",
       "(1) wait_pid và (2) tid",
-      "(1) pthread_join và (2) &tid",
-      "(1) pthread_detach và (2) tid"
+      "(1) pthread_join và (2) tid",
+      "(1) pthread_detach và (2) tid",
+      "(1) pthread_join và (2) &tid"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "Đợi luồng dùng `pthread_join(tid, NULL)` (chú ý truyền giá trị `tid`, KHÔNG có dấu `&`, và không dùng `waitpid` vì `waitpid` dành cho tiến trình!)."
   },
   {
@@ -1565,12 +1565,12 @@
     "source": "Chương 4 · Threads vs Processes",
     "question": "Các luồng (threads) thuộc cùng một tiến trình CHIA SẺ những thành phần nào và CÓ RIÊNG những thành phần nào?",
     "options": [
-      "Chia sẻ chung Code (Text), Data (biến toàn cục), Heap và bảng File Descriptor; có riêng Thread ID, thanh ghi (PC, SP) và Stack cục bộ",
       "Có riêng Heap và biến toàn cục; chỉ chia sẻ chung Stack",
+      "Chia sẻ chung Code (Text), Data (biến toàn cục), Heap và bảng File Descriptor; có riêng Thread ID, thanh ghi (PC, SP) và Stack cục bộ",
       "Không chia sẻ bất kỳ vùng nhớ nào giống hệt 2 tiến trình sau `fork()`",
       "Chia sẻ chung Stack và Program Counter (PC)"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "Slide APT04: mọi luồng trong cùng tiến trình dùng chung không gian địa chỉ (Text, Data, Heap, FD mở) giúp giao tiếp cực nhanh, nhưng mỗi luồng có ngăn xếp (Stack), bộ đếm chương trình (PC) và thanh ghi riêng."
   },
   {
@@ -1582,12 +1582,12 @@
     "source": "Chương 4 · Lab 4 Bài 4 Biến toàn cục Thread vs Process",
     "question": "Biến toàn cục `int sharedVar = 5;`. Chương trình 1 tạo một **luồng** gán `sharedVar = 20;` rồi `pthread_join()`. Chương trình 2 tạo một **tiến trình con** gán `sharedVar = 20;` rồi `wait()`. Giá trị `sharedVar` in ra ở luồng chính (CT1) và tiến trình cha (CT2) lần lượt là:",
     "options": [
-      "CT1: 20 · CT2: 5",
       "CT1: 5 · CT2: 20",
+      "CT1: 5 · CT2: 5",
       "CT1: 20 · CT2: 20",
-      "CT1: 5 · CT2: 5"
+      "CT1: 20 · CT2: 5"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "Ở CT1, các luồng chia sẻ chung phân đoạn Data nên thay đổi của luồng con hiển thị ngay ở luồng chính (`20`). Ở CT2, `fork()` nhân bản không gian địa chỉ riêng nên cha vẫn thấy giá trị cũ (`5`)."
   },
   {
@@ -1599,12 +1599,12 @@
     "source": "Chương 4 · Quan hệ giữa các luồng",
     "question": "Điểm khác nhau về cấu trúc quan hệ giữa các luồng (threads) và các tiến trình (processes) trên Linux là gì?",
     "options": [
-      "Các luồng là ngang hàng (peers) nên bất kỳ luồng nào cũng có thể `pthread_join()` luồng khác trong cùng tiến trình; còn tiến trình có phân cấp cha–con (chỉ cha mới `wait()` được con)",
-      "Chỉ luồng chính mới được gọi `pthread_create()`",
       "Mỗi tiến trình chỉ được tạo tối đa 2 luồng",
+      "Chỉ luồng chính mới được gọi `pthread_create()`",
+      "Các luồng là ngang hàng (peers) nên bất kỳ luồng nào cũng có thể `pthread_join()` luồng khác trong cùng tiến trình; còn tiến trình có phân cấp cha–con (chỉ cha mới `wait()` được con)",
       "Tiến trình nhẹ hơn và tốn ít chu kỳ CPU hơn luồng khi khởi tạo"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "Slide APT04: Threads tạo thành \"Pool of peers\" (mọi luồng ngang hàng, có thể join lẫn nhau), trong khi Processes có cấu trúc cây phân cấp. Tạo/thu hồi thread tốn ~10K cycles (hoặc ít hơn), nhẹ hơn ~20K cycles của process."
   },
   {
@@ -1616,12 +1616,12 @@
     "source": "Chương 4 · Vòng đời Thread",
     "question": "Sau lời gọi `pthread_create(&t, NULL, func, arg)`, điều nào ĐÚNG về thứ tự thực thi giữa luồng gọi và luồng mới tạo?",
     "options": [
+      "Luồng gọi luôn chạy hết hàm `main()` rồi luồng mới mới bắt đầu",
       "Không có sự đảm bảo nào về việc luồng gọi hay luồng mới sẽ được bộ lập lịch CPU chạy trước",
       "Luồng mới luôn chạy xong hoàn toàn rồi `pthread_create` mới trả về",
-      "Luồng gọi luôn chạy hết hàm `main()` rồi luồng mới mới bắt đầu",
       "Luồng mới chỉ bắt đầu chạy sau khi gọi `pthread_join()`"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "Slide APT04: `pthread_create()` trả về ngay và không có bảo đảm nào về thứ tự lập lịch giữa hai luồng. Muốn đồng bộ thứ tự bắt buộc phải dùng mutex/condvar hoặc join."
   },
   {
@@ -1633,12 +1633,12 @@
     "source": "Chương 4 · Kết thúc luồng chính bằng exit() vs pthread_exit()",
     "question": "Điều gì xảy ra nếu luồng chính (main thread) gọi `return 0;` (hoặc `exit(0)`) trong khi vẫn còn một luồng detached đang chạy?",
     "options": [
-      "Toàn bộ tiến trình kết thúc ngay lập tức và tất cả các luồng khác (kể cả detached) đều bị chấm dứt theo",
-      "Luồng detached tiếp tục chạy độc lập mãi mãi",
+      "Hệ điều hành báo lỗi biên dịch",
       "Luồng chính tự động chuyển sang chờ luồng detached",
-      "Hệ điều hành báo lỗi biên dịch"
+      "Luồng detached tiếp tục chạy độc lập mãi mãi",
+      "Toàn bộ tiến trình kết thúc ngay lập tức và tất cả các luồng khác (kể cả detached) đều bị chấm dứt theo"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "Slide APT04: `return` từ `main()` hoặc bất kỳ luồng nào gọi `exit()` sẽ chấm dứt CẢ tiến trình cùng mọi luồng. Chỉ khi luồng chính gọi `pthread_exit(NULL)` thì các luồng khác mới tiếp tục sống cho đến khi chúng xong việc."
   },
   {
@@ -1650,12 +1650,12 @@
     "source": "Chương 4 · Bẫy truyền địa chỉ biến vòng lặp &i",
     "question": "Khi tạo 4 luồng trong vòng lặp `for (int i = 0; i < 4; i++) pthread_create(&t[i], NULL, work, &i);`, lỗi nghiêm trọng nào xảy ra?",
     "options": [
-      "Race condition: cả 4 luồng nhận chung địa chỉ `&i`, giá trị `i` thay đổi liên tục trong vòng lặp khiến nhiều luồng đọc trùng cùng một ID hoặc đọc thấy `4`",
       "Lỗi tràn ngăn xếp ngay tại `i = 0`",
-      "Không có lỗi gì vì `pthread_create` tự sao chép giá trị `i`",
-      "Trình biên dịch GCC từ chối biên dịch dòng lệnh đó"
+      "Trình biên dịch GCC từ chối biên dịch dòng lệnh đó",
+      "Race condition: cả 4 luồng nhận chung địa chỉ `&i`, giá trị `i` thay đổi liên tục trong vòng lặp khiến nhiều luồng đọc trùng cùng một ID hoặc đọc thấy `4`",
+      "Không có lỗi gì vì `pthread_create` tự sao chép giá trị `i`"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "Cả 4 luồng đều trỏ vào đúng một ô nhớ `&i` của `main()`. Cách viết chuẩn (như `CR-19`, `Lab 4`) là cấp một mảng `int ids[4]` hoặc mảng `struct Arg args[4]` riêng rồi truyền `&args[i]`."
   },
   {
@@ -1684,12 +1684,12 @@
     "source": "Chương 4 · Bản chất Race Condition của glob++",
     "question": "Hai luồng cùng tăng biến toàn cục `glob++` 10.000 lần mà không dùng mutex (Slide APT04). Vì sao kết quả cuối cùng thường NHỎ HƠN 20.000?",
     "options": [
-      "Vì `glob++` ở mức mã máy gồm 3 bước không nguyên tử (Load vào thanh ghi → Add 1 → Store về RAM); hai luồng xen kẽ nhau đọc cùng giá trị cũ rồi ghi đè làm mất lượt cộng (lost update)",
-      "Vì biến `int` bị tràn số ở giá trị 20.000",
       "Vì trình biên dịch tự bỏ qua vòng lặp của luồng thứ 2",
-      "Vì `pthread_join` làm giảm giá trị biến toàn cục"
+      "Vì `pthread_join` làm giảm giá trị biến toàn cục",
+      "Vì biến `int` bị tràn số ở giá trị 20.000",
+      "Vì `glob++` ở mức mã máy gồm 3 bước không nguyên tử (Load vào thanh ghi → Add 1 → Store về RAM); hai luồng xen kẽ nhau đọc cùng giá trị cũ rồi ghi đè làm mất lượt cộng (lost update)"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "Slide APT04 minh họa mã Assembly: `movq cnt(%rip), %rdx` (Load) → `addq $1, %rdx` (Update) → `movq %rdx, cnt(%rip)` (Store). Nếu T1 và T2 cùng Load giá trị `k`, cả hai cùng Store `k+1` thay vì `k+2`."
   },
   {
@@ -1701,12 +1701,12 @@
     "source": "Chương 4 · Quy tắc sử dụng Mutex",
     "question": "Nếu có 4 luồng cùng cập nhật biến `counter`, nhưng chỉ có 3 luồng dùng `pthread_mutex_lock(&mtx)` còn 1 luồng quên khóa mutex thì điều gì xảy ra?",
     "options": [
-      "Dữ liệu `counter` VẪN có thể bị hỏng do race condition vì mutex chỉ bảo vệ khi TẤT CẢ các luồng truy cập dữ liệu chung đều cùng khóa mutex đó",
       "Dữ liệu vẫn an toàn vì đa số (3/4) luồng đã khóa mutex",
       "Nhân Linux tự động khóa hộ luồng thứ 4",
-      "Chương trình tự động dừng biên dịch"
+      "Chương trình tự động dừng biên dịch",
+      "Dữ liệu `counter` VẪN có thể bị hỏng do race condition vì mutex chỉ bảo vệ khi TẤT CẢ các luồng truy cập dữ liệu chung đều cùng khóa mutex đó"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "Slide APT04: Mutex là cơ chế tự nguyện (advisory lock) theo quy ước của lập trình viên — mọi luồng đọc/ghi biến dùng chung bắt buộc phải dùng cùng một mutex."
   },
   {
@@ -1718,12 +1718,12 @@
     "source": "Chương 4 · 3 bước nguyên tử của pthread_cond_wait",
     "question": "Khi một luồng gọi `pthread_cond_wait(&cond, &mtx)` (trong lúc đang giữ khóa `mtx`), hàm này thực hiện lần lượt 3 thao tác nào?",
     "options": [
-      "1) Tự động mở khóa `mtx` và đưa luồng vào trạng thái ngủ chờ `cond` (nguyên tử); 2) Ngủ chờ tới khi có tín hiệu; 3) Tự động khóa lại `mtx` trước khi trả về",
       "1) Khóa thêm `mtx` lần 2; 2) Chạy vòng lặp busy-wait; 3) Hủy `cond`",
       "1) Hủy `mtx`; 2) Đánh thức mọi luồng khác; 3) Thoát luồng hiện tại",
+      "1) Tự động mở khóa `mtx` và đưa luồng vào trạng thái ngủ chờ `cond` (nguyên tử); 2) Ngủ chờ tới khi có tín hiệu; 3) Tự động khóa lại `mtx` trước khi trả về",
       "1) Không mở khóa `mtx`; 2) Ngủ chờ `cond`; 3) Trả về với `mtx` đã mở"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "Nhờ tự động mở khóa `mtx` khi đi ngủ, luồng khác mới vào được miền găng để thay đổi trạng thái và phát tín hiệu `signal`/`broadcast`. Khi thức dậy, nó tự khóa lại `mtx` nên luồng gọi vẫn giữ quyền sở hữu `mtx`."
   },
   {
@@ -1736,9 +1736,9 @@
     "question": "Trong mô hình Producer-Consumer và Barrier, vì sao PHẢI đặt `pthread_cond_wait(&cond, &mtx)` trong vòng `while (điều_kiện_chưa_đạt)` thay vì câu lệnh `if`?",
     "options": [
       "Để chống thức tỉnh giả (spurious wakeup) và phòng trường hợp một luồng khác nhanh hơn đã tiêu thụ mất tài nguyên trước khi luồng này giành lại được mutex",
-      "Vì cú pháp C không cho phép viết `pthread_cond_wait` bên trong `if`",
       "Vì vòng `while` giúp tự động khởi tạo `mtx`",
-      "Vì `if` sẽ làm luồng gọi `pthread_exit()` ngay"
+      "Vì `if` sẽ làm luồng gọi `pthread_exit()` ngay",
+      "Vì cú pháp C không cho phép viết `pthread_cond_wait` bên trong `if`"
     ],
     "answer": 0,
     "explain": "Khi `pthread_cond_wait()` trả về, điều kiện có thể KHÔNG còn đúng (do spurious wakeup của OS hoặc một consumer khác đã kịp lấy mất phần tử trong hàng đợi). Vòng `while` ép kiểm tra lại bất biến trước khi đi tiếp."
@@ -1752,12 +1752,12 @@
     "source": "Chương 4 · signal vs broadcast trong Barrier",
     "question": "Khi tự cài đặt Barrier cho `N` luồng (Lab 4 Bài 6, `CR-21`), luồng đến thứ `N` (cuối cùng) bắt buộc phải gọi hàm nào để giải phóng cả `N - 1` luồng đang chờ?",
     "options": [
-      "`pthread_cond_broadcast(&cond)`",
-      "`pthread_cond_signal(&cond)`",
       "`pthread_mutex_destroy(&mtx)`",
-      "`pthread_detach(pthread_self())`"
+      "`pthread_cond_broadcast(&cond)`",
+      "`pthread_detach(pthread_self())`",
+      "`pthread_cond_signal(&cond)`"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "`pthread_cond_signal()` chỉ đánh thức ít nhất **1** luồng đang ngủ, khiến `N - 2` luồng còn lại ngủ treo vĩnh viễn tại barrier! Bắt buộc dùng `pthread_cond_broadcast()` để đánh thức TẤT CẢ các luồng đang chờ."
   },
   {
@@ -1770,8 +1770,8 @@
     "question": "Trong hàng đợi vòng kích thước `SIZE` biểu diễn bởi `head`, `tail`, `count` (như đề thi cuối kỳ), công thức cập nhật `tail` khi `queue_push` và `head` khi `queue_pop` là gì?",
     "options": [
       "`tail = (tail + 1) % SIZE; count++;` và `head = (head + 1) % SIZE; count--;`",
-      "`tail = tail + 1; count--;` và `head = head - 1; count++;`",
       "`head = (head + 1) % SIZE; count++;` và `tail = (tail + 1) % SIZE; count--;`",
+      "`tail = tail + 1; count--;` và `head = head - 1; count++;`",
       "`tail = SIZE - 1;` và `head = 0;`"
     ],
     "answer": 0,
@@ -1787,9 +1787,9 @@
     "question": "Trong bài toán Producer-Consumer với bộ đệm dung lượng `B` (`count` phần tử hiện có), Producer chờ trên biến điều kiện nào và phát tín hiệu cho biến điều kiện nào?",
     "options": [
       "Producer chờ `while (count == B) pthread_cond_wait(&not_full, &mtx);` và sau khi đẩy vào thì gọi `pthread_cond_signal(&not_empty);`",
+      "Producer không cần khóa `mtx` khi kiểm tra `count == B`",
       "Producer chờ `while (count == 0) pthread_cond_wait(&not_empty, &mtx);` và gọi `pthread_cond_signal(&not_full);`",
-      "Producer chỉ cần gọi `sleep(1)` khi đầy",
-      "Producer không cần khóa `mtx` khi kiểm tra `count == B`"
+      "Producer chỉ cần gọi `sleep(1)` khi đầy"
     ],
     "answer": 0,
     "explain": "Producer bị chặn khi bộ đệm ĐẦY (`count == B`, chờ `not_full`), sau khi đẩy 1 phần tử vào thì bộ đệm chắc chắn không rỗng nên báo `not_empty` cho Consumer. Consumer làm ngược lại."
@@ -1803,12 +1803,12 @@
     "source": "Chương 4 · Chống Deadlock bằng Lock Ordering (CR-24)",
     "question": "Luồng 1 chuyển tiền từ tài khoản `u = 2` sang `v = 5`; Luồng 2 đồng thời chuyển từ `u = 5` sang `v = 2`. Kỹ thuật nào triệt tiêu hoàn toàn nguy cơ Deadlock giữa hai luồng mà vẫn cho phép các cặp tài khoản khác chạy song song?",
     "options": [
-      "Luôn khóa mutex theo thứ tự chỉ số tăng dần: khóa `acc_mtx[min(u, v)]` trước, sau đó mới khóa `acc_mtx[max(u, v)]`",
+      "Cho cả hai luồng gọi `pthread_detach()`",
       "Khóa `acc_mtx[u]` trước rồi khóa `acc_mtx[v]` sau",
-      "Không dùng mutex cho tài khoản nữa",
-      "Cho cả hai luồng gọi `pthread_detach()`"
+      "Luôn khóa mutex theo thứ tự chỉ số tăng dần: khóa `acc_mtx[min(u, v)]` trước, sau đó mới khóa `acc_mtx[max(u, v)]`",
+      "Không dùng mutex cho tài khoản nữa"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "Khóa theo thứ tự toàn phần (`min(u, v)` trước, `max(u, v)` sau) phá vỡ điều kiện **Circular Wait** (chờ vòng tròn) của Deadlock: cả 2 luồng đều phải giành `acc_mtx[2]` trước rồi mới giành `acc_mtx[5]`."
   },
   {
@@ -1820,12 +1820,12 @@
     "source": "Chương 4 · Multi-Producer Multi-Consumer kết thúc sạch (CR-23)",
     "question": "Trong mô hình `P` Producer và `C` Consumer (`CR-23`), để mọi Consumer thoát sạch khi tất cả Producer đã xong và hàng đợi đã rỗng (không bị treo chờ vĩnh viễn), ta cần làm gì?",
     "options": [
-      "Duy trì cờ/biến đếm `active_producers` (hoặc `done`); khi Producer cuối cùng kết thúc thì bật cờ báo hết và gọi `pthread_cond_broadcast(&not_empty)` để đánh thức tất cả Consumer kiểm tra điều kiện thoát",
-      "Chỉ gọi `pthread_cond_signal(&not_empty)` đúng 1 lần rồi kết thúc",
       "Để các Consumer tự gọi `exit(0)` ngay khi thấy `count == 0`",
+      "Chỉ gọi `pthread_cond_signal(&not_empty)` đúng 1 lần rồi kết thúc",
+      "Duy trì cờ/biến đếm `active_producers` (hoặc `done`); khi Producer cuối cùng kết thúc thì bật cờ báo hết và gọi `pthread_cond_broadcast(&not_empty)` để đánh thức tất cả Consumer kiểm tra điều kiện thoát",
       "Không cần báo hiệu vì Consumer tự biết Producer đã thoát"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "Nếu chỉ gọi `signal()` 1 lần khi có nhiều Consumer đang ngủ, các Consumer còn lại sẽ treo vĩnh viễn! Phải cập nhật `active_producers--` (dưới khóa mutex), khi bằng `0` thì gọi `pthread_cond_broadcast(&not_empty)` để mọi Consumer tỉnh dậy thấy `count == 0 && active_producers == 0` và thoát."
   },
   {
@@ -1837,12 +1837,12 @@
     "source": "Chương 4 · Bẫy Deadlock khi gọi đệ quy hoặc join đang giữ Mutex",
     "question": "Trong bài `CR-41` (Fibonacci Memoization + 2 luồng) hoặc `CR-47` (LCS Memoization + 2 luồng), điều gì xảy ra nếu luồng giữ khóa `pthread_mutex_lock(&mtx)` trong lúc gọi đệ quy hoặc trong lúc gọi `pthread_join()` chờ luồng con?",
     "options": [
-      "Deadlock (tự khóa chết): chính nó hoặc luồng con lại gọi `pthread_mutex_lock(&mtx)` trên cùng mutex đang bị giữ không bao giờ được mở",
+      "Chỉ làm kết quả sai 1 đơn vị",
       "Chương trình chạy nhanh gấp đôi",
       "Mutex tự động mở khóa tạm thời khi gọi đệ quy",
-      "Chỉ làm kết quả sai 1 đơn vị"
+      "Deadlock (tự khóa chết): chính nó hoặc luồng con lại gọi `pthread_mutex_lock(&mtx)` trên cùng mutex đang bị giữ không bao giờ được mở"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "Mutex mặc định của POSIX không có tính đệ quy (non-recursive). Nguyên tắc vàng: chỉ khóa mutex thật ngắn gọn lúc đọc/ghi `memo[]`, lập tức `unlock` TRƯỚC khi gọi đệ quy hay `pthread_join()`."
   },
   {
@@ -1854,12 +1854,12 @@
     "source": "Chương 4 · Tạo thread Nối tiếp vs Song song",
     "question": "Xét vòng lặp `for (i = 0; i < 4; i++) { pthread_create(&t[i], ...); pthread_join(t[i], NULL); }`. Đoạn code này chạy 4 luồng theo kiểu nào?",
     "options": [
-      "Chạy NỐI TIẾP (tuần tự): tạo luồng `i` rồi chờ nó kết thúc hẳn mới tạo luồng `i+1`, không tận dụng được song song",
       "Chạy SONG SONG cả 4 luồng cùng lúc",
-      "Gây deadlock ngay tại `i = 0`",
-      "Tạo ra $2^4 = 16$ luồng"
+      "Chạy NỐI TIẾP (tuần tự): tạo luồng `i` rồi chờ nó kết thúc hẳn mới tạo luồng `i+1`, không tận dụng được song song",
+      "Tạo ra $2^4 = 16$ luồng",
+      "Gây deadlock ngay tại `i = 0`"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "Muốn 4 luồng chạy SONG SONG phải tách thành 2 vòng lặp riêng: vòng 1 gọi `pthread_create` cho tất cả `0..3`, sau đó vòng 2 mới gọi `pthread_join` cho tất cả `0..3`!"
   },
   {
@@ -1871,12 +1871,12 @@
     "source": "Chương 4 · Hàm Thread-Safe",
     "question": "Thế nào là một hàm an toàn đa luồng (Thread-safe function) theo Slide APT04?",
     "options": [
-      "Hàm có thể được gọi đồng thời bởi nhiều luồng mà không gây hỏng dữ liệu hay race condition (không phụ thuộc trạng thái tĩnh dùng chung chưa đồng bộ)",
       "Hàm có tên bắt đầu bằng `pthread_`",
+      "Hàm chỉ chạy được trên máy tính 1 lõi CPU",
       "Hàm không nhận bất kỳ tham số nào",
-      "Hàm chỉ chạy được trên máy tính 1 lõi CPU"
+      "Hàm có thể được gọi đồng thời bởi nhiều luồng mà không gây hỏng dữ liệu hay race condition (không phụ thuộc trạng thái tĩnh dùng chung chưa đồng bộ)"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "Ví dụ hàm `strtok()` lưu con trỏ tĩnh nội bộ nên KHÔNG thread-safe (bản an toàn là `strtok_r()`). Hàm chỉ dùng biến cục bộ hoặc có đồng bộ chuẩn là thread-safe."
   },
   {
@@ -1888,12 +1888,12 @@
     "source": "Chương 4 · Rò rỉ tài nguyên khi quên pthread_join",
     "question": "Nếu một luồng joinable kết thúc mà không có luồng nào gọi `pthread_join()` hoặc `pthread_detach()` lên nó, hậu quả là gì?",
     "options": [
-      "Tài nguyên của luồng (stack, mã trả về, cấu trúc quản lý) không được thu hồi, tạo ra trạng thái tương đương Zombie ở mức luồng",
-      "Luồng đó tự động chạy lại từ đầu",
       "Tiến trình bị kernel giết ngay lập tức bằng SIGSEGV",
+      "Luồng đó tự động chạy lại từ đầu",
+      "Tài nguyên của luồng (stack, mã trả về, cấu trúc quản lý) không được thu hồi, tạo ra trạng thái tương đương Zombie ở mức luồng",
       "Không có ảnh hưởng gì"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "Slide APT04: Joining joinable threads là bắt buộc để thu hồi tài nguyên nhân, nếu không sẽ tạo \"thread equivalent of zombie processes\" gây rò rỉ bộ nhớ và cạn giới hạn số luồng."
   },
   {
@@ -1905,12 +1905,12 @@
     "source": "Chương 4 · In luân phiên chẵn lẻ bằng Condvar (CR-20)",
     "question": "Trong bài toán 2 luồng in luân phiên `1 2 3 ... n` (`CR-20`, Luồng 1 in lẻ, Luồng 2 in chẵn) dùng biến chia sẻ `cur = 1`, điều kiện chờ trong vòng `while` của Luồng 1 (in lẻ) là gì?",
     "options": [
-      "`while (cur <= n && cur % 2 == 0) pthread_cond_wait(&cond, &mtx);`",
-      "`while (cur % 2 == 1) pthread_cond_wait(&cond, &mtx);`",
       "`if (cur % 2 == 0) sleep(1);`",
-      "`while (cur <= n) pthread_cond_wait(&cond, &mtx);`"
+      "`while (cur <= n && cur % 2 == 0) pthread_cond_wait(&cond, &mtx);`",
+      "`while (cur <= n) pthread_cond_wait(&cond, &mtx);`",
+      "`while (cur % 2 == 1) pthread_cond_wait(&cond, &mtx);`"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "Luồng lẻ phải đợi khi chưa kết thúc (`cur <= n`) MÀ lượt hiện tại đang là số chẵn (`cur % 2 == 0`). Khi thoát vòng `while`, phải kiểm tra lại `if (cur > n)` để mở khóa và thoát sạch tránh in vượt quá `n`."
   },
   {
@@ -1939,12 +1939,12 @@
     "source": "Chương 5 · Concurrency vs Parallelism",
     "question": "Điểm khác biệt cốt lõi giữa Lập trình Đồng thời (Concurrency) và Lập trình Song song (Parallelism) là gì?",
     "options": [
-      "Parallelism thực thi thật sự đồng thời trên nhiều lõi/CPU; Concurrency cho phép nhiều tác vụ gối nhau theo thời gian (kể cả trên 1 CPU nhờ chuyển ngữ cảnh nhanh)",
-      "Concurrency chỉ chạy trên nhiều máy tính nối mạng; Parallelism chỉ chạy trên 1 lõi CPU",
       "Hai khái niệm hoàn toàn đồng nghĩa và không có điểm khác biệt",
-      "Concurrency nhanh hơn Parallelism trong mọi bài toán tính toán nặng"
+      "Concurrency chỉ chạy trên nhiều máy tính nối mạng; Parallelism chỉ chạy trên 1 lõi CPU",
+      "Concurrency nhanh hơn Parallelism trong mọi bài toán tính toán nặng",
+      "Parallelism thực thi thật sự đồng thời trên nhiều lõi/CPU; Concurrency cho phép nhiều tác vụ gối nhau theo thời gian (kể cả trên 1 CPU nhờ chuyển ngữ cảnh nhanh)"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "Slide APT05: Concurrency là quản lý nhiều luồng công việc chồng lấn về thời gian (tạo giả song song trên 1 CPU bằng time slicing), còn Parallelism là thực thi đồng thời thật sự trên nhiều phần tử xử lý."
   },
   {
@@ -1957,8 +1957,8 @@
     "question": "Mỗi luồng thực hiện CÙNG một phép tính đếm tần suất pixel trên một đoạn dữ liệu ảnh khác nhau (như Histogram song song) thuộc dạng song song nào?",
     "options": [
       "Song song dữ liệu (Data parallelism)",
-      "Song song chức năng (Functional parallelism)",
       "Song song đường ống (Pipeline parallelism)",
+      "Song song chức năng (Functional parallelism)",
       "Tính toán tuần tự (Serial computing)"
     ],
     "answer": 0,
@@ -1973,12 +1973,12 @@
     "source": "Chương 5 · Phân loại Flynn",
     "question": "Một bộ xử lý đa lõi (multi-core CPU) hiện đại thực thi nhiều luồng lệnh khác nhau trên các luồng dữ liệu khác nhau thuộc lớp nào trong phân loại Flynn (1972)?",
     "options": [
-      "MIMD (Multiple Instruction, Multiple Data)",
-      "SISD",
       "SIMD",
-      "MISD"
+      "MISD",
+      "SISD",
+      "MIMD (Multiple Instruction, Multiple Data)"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "Hệ thống đa lõi / đa xử lý (Shared memory SMP và Distributed memory cluster) thuộc kiến trúc MIMD: nhiều dòng lệnh độc lập cùng thao tác trên nhiều dòng dữ liệu."
   },
   {
@@ -1991,9 +1991,9 @@
     "question": "Trong máy tính bộ nhớ dùng chung (Shared Memory), sự khác nhau giữa UMA và NUMA là gì?",
     "options": [
       "UMA: mọi CPU có thời gian truy cập tới mọi vùng RAM như nhau; NUMA: thời gian truy cập bộ nhớ cục bộ gắn với CPU đó nhanh hơn truy cập bộ nhớ gắn ở CPU khác",
-      "UMA không có không gian địa chỉ chung; NUMA có không gian địa chỉ chung",
+      "NUMA không cần đồng bộ hóa khi truy cập biến chung",
       "UMA chỉ dùng cho mạng LAN; NUMA chỉ dùng cho 1 lõi CPU",
-      "NUMA không cần đồng bộ hóa khi truy cập biến chung"
+      "UMA không có không gian địa chỉ chung; NUMA có không gian địa chỉ chung"
     ],
     "answer": 0,
     "explain": "Slide APT05: Cả UMA (Uniform Memory Access) và NUMA (Non-Uniform Memory Access) đều thuộc kiến trúc Shared Memory (có chung không gian địa chỉ toàn cục), chỉ khác ở độ đồng đều của độ trễ truy cập RAM."
@@ -2007,12 +2007,12 @@
     "source": "Chương 5 · Shared Memory vs Distributed Memory",
     "question": "Đặc điểm nào phân biệt máy tính Bộ nhớ phân tán (Distributed Memory) với máy tính Bộ nhớ dùng chung (Shared Memory)?",
     "options": [
-      "Bộ nhớ phân tán KHÔNG có không gian địa chỉ toàn cục chung; các tiến trình trao đổi dữ liệu tường minh bằng truyền thông điệp (send/receive, ví dụ MPI)",
-      "Bộ nhớ phân tán giao tiếp bằng biến toàn cục và mutex",
+      "Bộ nhớ phân tán luôn có độ trễ giao tiếp bằng 0",
       "Bộ nhớ dùng chung không thể chạy nhiều luồng",
-      "Bộ nhớ phân tán luôn có độ trễ giao tiếp bằng 0"
+      "Bộ nhớ phân tán giao tiếp bằng biến toàn cục và mutex",
+      "Bộ nhớ phân tán KHÔNG có không gian địa chỉ toàn cục chung; các tiến trình trao đổi dữ liệu tường minh bằng truyền thông điệp (send/receive, ví dụ MPI)"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "Slide APT05: Shared Memory (SMP, multi-core) dùng chung RAM và đồng bộ bằng Pthreads/OpenMP; Distributed Memory (cluster) có RAM riêng từng nút mạng và giao tiếp qua Message Passing (MPI)."
   },
   {
@@ -2024,12 +2024,12 @@
     "source": "Chương 5 · Mô hình lập trình song song",
     "question": "Cặp ghép nào ĐÚNG giữa Mô hình lập trình song song và Công cụ cài đặt tương ứng (Slide APT05)?",
     "options": [
-      "Threads → POSIX Threads / OpenMP; Message Passing → MPI; Hybrid → MPI + Pthreads / MPI + CUDA",
       "Threads → MPI; Message Passing → Pthreads",
+      "Threads → POSIX Threads / OpenMP; Message Passing → MPI; Hybrid → MPI + Pthreads / MPI + CUDA",
       "Message Passing → `pthread_mutex_t`; Shared Memory → TCP Socket",
       "Hybrid → chỉ chạy tuần tự trên 1 lõi CPU"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "Slide APT05 liệt kê rõ: Threads (Pthreads, OpenMP), Message Passing (MPI), Hybrid (MPI+OpenMP/Pthreads hoặc MPI+CUDA trên các siêu máy tính đa nút có GPU)."
   },
   {
@@ -2041,12 +2041,12 @@
     "source": "Chương 5 · Bước Agglomeration trong Foster",
     "question": "Mục tiêu chính của bước **Agglomeration** (Gộp nhóm tác vụ) trong phương pháp thiết kế Foster là gì?",
     "options": [
-      "Gộp các tác vụ quá nhỏ lại thành tác vụ lớn hơn hợp lý để giảm chi phí giao tiếp và đồng bộ, đánh đổi một phần độ song song mịn để tăng hiệu năng thực tế",
-      "Chia nhỏ dữ liệu xuống mức từng bit riêng lẻ",
       "Gán mỗi luồng cố định vào một địa chỉ IP",
-      "Xóa bỏ toàn bộ biến cục bộ của chương trình"
+      "Xóa bỏ toàn bộ biến cục bộ của chương trình",
+      "Chia nhỏ dữ liệu xuống mức từng bit riêng lẻ",
+      "Gộp các tác vụ quá nhỏ lại thành tác vụ lớn hơn hợp lý để giảm chi phí giao tiếp và đồng bộ, đánh đổi một phần độ song song mịn để tăng hiệu năng thực tế"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "Nếu phân hoạch quá vụn, chi phí tạo luồng và giao tiếp sẽ lớn hơn thời gian tính toán. Agglomeration gộp tác vụ để tối ưu tỉ lệ tính toán/giao tiếp."
   },
   {
@@ -2060,8 +2060,8 @@
     "options": [
       "Static Mapping phân công việc cố định trước khi chạy (ít overhead, phù hợp khối lượng đều); Dynamic Mapping phân việc động trong lúc chạy (cân bằng tải tốt hơn khi công việc không đều)",
       "Static Mapping chỉ chạy trên 1 lõi; Dynamic Mapping chạy trên nhiều lõi",
-      "Dynamic Mapping không bao giờ cần đồng bộ hàng đợi công việc",
-      "Static Mapping không thể xử lý khi `N` không chia hết cho `T`"
+      "Static Mapping không thể xử lý khi `N` không chia hết cho `T`",
+      "Dynamic Mapping không bao giờ cần đồng bộ hàng đợi công việc"
     ],
     "answer": 0,
     "explain": "Với mảng đều (tổng bình phương, tích vô hướng, nhân ma trận), Static Mapping (chia đều `n / T` + phân bổ phần dư `n % T`) cực nhanh và không tốn khóa. Với khối lượng bất định, Dynamic Mapping (work pool) cân bằng tải tốt hơn."
@@ -2075,12 +2075,12 @@
     "source": "Chương 5 · Định luật Amdahl",
     "question": "Theo Định luật Amdahl, với tỉ lệ mã có thể song song hóa là $P$ và số bộ xử lý là $N$, công thức tăng tốc tối đa (Speedup) là gì?",
     "options": [
-      "$S(N) = \\frac{1}{(1 - P) + \\frac{P}{N}}$",
       "$S(N) = (1 - P) + P \\cdot N$",
       "$S(N) = \\frac{N}{1 - P}$",
+      "$S(N) = \\frac{1}{(1 - P) + \\frac{P}{N}}$",
       "$S(N) = P \\cdot N$"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "Định luật Amdahl: phần tuần tự $(1 - P)$ không thể rút ngắn; phần song song $P$ giảm còn $P/N$, nên $S(N) = \\frac{1}{(1 - P) + P/N}$. Khi $N \\to \\infty$, $S_{\\max} = \\frac{1}{1 - P}$."
   },
   {
@@ -2092,12 +2092,12 @@
     "source": "Chương 5 · Tính toán Định luật Amdahl",
     "question": "Một chương trình có 20% thời gian chạy là phần tuần tự không thể song song hóa ($P = 0.8$). Theo Định luật Amdahl, dù ta có vô hạn bộ xử lý ($N \\to \\infty$), tốc độ tăng tối đa KHÔNG THỂ vượt quá bao nhiêu lần?",
     "options": [
+      "80 lần",
       "5 lần",
       "20 lần",
-      "80 lần",
       "Vô hạn lần"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "Phần tuần tự là $1 - P = 0.2$. Khi $N \\to \\infty$, $S_{\\max} = \\frac{1}{1 - P} = \\frac{1}{0.2} = 5$ lần. Đây là minh họa trực tiếp cho 'nút cổ chai tuần tự' trong Slide APT05."
   },
   {
@@ -2109,12 +2109,12 @@
     "source": "Chương 5 · Định luật Gustafson",
     "question": "Định luật Gustafson ($S(N) = N - \\alpha(N - 1)$, với $\\alpha$ là tỉ lệ phần tuần tự) đưa ra góc nhìn khác gì so với Định luật Amdahl?",
     "options": [
-      "Khi tăng số bộ xử lý $N$, ta có thể tăng quy mô bài toán tỉ lệ theo (giữ nguyên thời gian chạy), nhờ đó ảnh hưởng của phần tuần tự giảm dần và đạt tăng tốc quy mô lớn",
       "Định luật Gustafson khẳng định phần tuần tự không hề tồn tại",
       "Định luật Gustafson chỉ đúng khi $N = 1$",
+      "Khi tăng số bộ xử lý $N$, ta có thể tăng quy mô bài toán tỉ lệ theo (giữ nguyên thời gian chạy), nhờ đó ảnh hưởng của phần tuần tự giảm dần và đạt tăng tốc quy mô lớn",
       "Định luật Gustafson chứng minh tăng số CPU luôn làm chương trình chậm đi"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "Amdahl giả định kích thước bài toán cố định (fixed-size speedup), còn Gustafson xét bài toán mở rộng theo số lõi (scaled speedup) — giải thích vì sao siêu máy tính hàng triệu lõi vẫn rất hiệu quả."
   },
   {
@@ -2126,12 +2126,12 @@
     "source": "Chương 5 · Phụ thuộc vòng lặp (Loop-carried dependency)",
     "question": "Vì sao vòng lặp `for (int i = 1; i < N; i++) A[i] = (A[i] + A[i - 1]) / 2;` (Slide APT05) KHÔNG thể trực tiếp chia đều chỉ số `i` cho các luồng chạy song song?",
     "options": [
+      "Vì vòng lặp `for` trong C luôn bị khóa bởi mutex",
       "Vì tồn tại phụ thuộc dữ liệu giữa các bước lặp (loop-carried dependency): tính `A[i]` cần giá trị MỚI vừa cập nhật của `A[i - 1]`",
       "Vì phép chia `/ 2` không chạy được trong Pthreads",
-      "Vì mảng `A` nằm ở phân đoạn Text chỉ đọc",
-      "Vì vòng lặp `for` trong C luôn bị khóa bởi mutex"
+      "Vì mảng `A` nằm ở phân đoạn Text chỉ đọc"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "Mỗi bước `i` phụ thuộc trực tiếp vào kết quả của bước `i - 1` ngay trước đó. Nếu chạy song song trực tiếp sẽ đọc giá trị cũ của `A[i-1]` và gây race condition làm sai kết quả."
   },
   {
@@ -2143,12 +2143,12 @@
     "source": "Chương 5 · psum_mutex vs psum_array vs psum_local",
     "question": "Trong ví dụ tính tổng song song ở Slide APT05, thứ tự tốc độ từ CHẬM NHẤT đến NHANH NHẤT của 3 phiên bản là gì?",
     "options": [
+      "Cả 3 phiên bản có tốc độ bằng nhau",
       "`psum_mutex` (chậm nhất) → `psum_array` → `psum_local` (nhanh nhất)",
       "`psum_local` (chậm nhất) → `psum_array` → `psum_mutex` (nhanh nhất)",
-      "`psum_array` (chậm nhất) → `psum_mutex` → `psum_local` (nhanh nhất)",
-      "Cả 3 phiên bản có tốc độ bằng nhau"
+      "`psum_array` (chậm nhất) → `psum_mutex` → `psum_local` (nhanh nhất)"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "`psum_mutex` khóa/mở mutex ở MỌI phần tử gây nghẽn cổ chai cực nặng (thậm chí chậm hơn tuần tự!). `psum_array` bỏ mutex nhưng ghi liên tục vào mảng toàn cục `psum[myid]` (truy cập RAM + nguy cơ false sharing). `psum_local` cộng dồn trong biến cục bộ (thanh ghi CPU) rồi ghi 1 lần duy nhất ra `psum[myid]` nên nhanh nhất!"
   },
   {
@@ -2160,12 +2160,12 @@
     "source": "Chương 5 · Phân hoạch tĩnh khi N không chia hết cho T (CR-26)",
     "question": "Khi phân hoạch tĩnh mảng `n` phần tử cho `T` luồng (`tid = 0..T-1`), công thức chia đều cả phần dư `rem = n % T` (với `base = n / T`) sao cho không bỏ sót, không trùng lặp và xử lý đúng cả khi `T > n` là gì?",
     "options": [
-      "`start = tid * base + (tid < rem ? tid : rem); len = base + (tid < rem ? 1 : 0); end = start + len;`",
-      "`start = tid * (n / T); end = start + (n / T);`",
+      "`start = tid; end = n - tid;`",
       "`start = 0; end = n;` cho mọi luồng",
-      "`start = tid; end = n - tid;`"
+      "`start = tid * base + (tid < rem ? tid : rem); len = base + (tid < rem ? 1 : 0); end = start + len;`",
+      "`start = tid * (n / T); end = start + (n / T);`"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "Các luồng `0 .. rem - 1` mỗi luồng nhận `base + 1` phần tử, các luồng `rem .. T - 1` mỗi luồng nhận `base` phần tử. Nếu `T > n` thì `base = 0, rem = n`: `n` luồng đầu nhận 1 phần tử, các luồng thừa nhận đoạn rỗng (`len = 0`) an toàn tuyệt đối!"
   },
   {
@@ -2178,9 +2178,9 @@
     "question": "Để tính Histogram 256 mức xám song song cho 1 triệu pixel (`CR-28`), cách thiết kế hiệu quả nhất là gì?",
     "options": [
       "Mỗi luồng tạo mảng `local_hist[256] = {0}` riêng để đếm không cần mutex; sau khi `pthread_join()`, luồng chính cộng gộp (Reduce) các `local_hist` vào `hist[256]`",
-      "Khóa một mutex toàn cục ở mỗi pixel trước khi tăng `hist[pixel]++`",
       "Tạo 1 triệu luồng, mỗi luồng xử lý đúng 1 pixel",
-      "Không dùng mảng cục bộ và cũng không dùng mutex, cứ tăng thẳng `hist[pixel]++`"
+      "Không dùng mảng cục bộ và cũng không dùng mutex, cứ tăng thẳng `hist[pixel]++`",
+      "Khóa một mutex toàn cục ở mỗi pixel trước khi tăng `hist[pixel]++`"
     ],
     "answer": 0,
     "explain": "Kỹ thuật Map–Reduce cục bộ loại bỏ hoàn toàn xung đột khóa trong vòng lặp 1 triệu phần tử và tránh race condition."
@@ -2194,12 +2194,12 @@
     "source": "Chương 5 · Early Stopping song song (CR-29)",
     "question": "Trong bài toán Tìm kiếm song song có dừng sớm (Early Stopping — Lab 5 Bài 3, `CR-29`), vai trò của cờ dùng chung `found` là gì?",
     "options": [
-      "Ngay khi 1 luồng tìm thấy phần tử đích, nó bật `found = 1` (có đồng bộ) và lưu chỉ số; các luồng khác kiểm tra `found` định kỳ và thoát vòng lặp sớm thay vì duyệt hết đoạn còn lại",
-      "Ép mọi luồng luôn phải duyệt hết 100% mảng trước khi dừng",
+      "Đếm tổng số lần `target` xuất hiện trong mảng",
       "Khóa mọi luồng ngay từ đầu cho đến khi luồng 0 chạy xong",
-      "Đếm tổng số lần `target` xuất hiện trong mảng"
+      "Ép mọi luồng luôn phải duyệt hết 100% mảng trước khi dừng",
+      "Ngay khi 1 luồng tìm thấy phần tử đích, nó bật `found = 1` (có đồng bộ) và lưu chỉ số; các luồng khác kiểm tra `found` định kỳ và thoát vòng lặp sớm thay vì duyệt hết đoạn còn lại"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "Cơ chế Early Stopping giúp tiết kiệm lượng lớn phép so sánh khi phần tử cần tìm xuất hiện sớm ở một luồng bất kỳ, đồng thời bảo vệ cập nhật `found`/`found_idx` bằng mutex tránh data race."
   },
   {
@@ -2211,12 +2211,12 @@
     "source": "Chương 5 · Các nút cổ chai thực tế ngoài Amdahl",
     "question": "Ngoài tỉ lệ mã tuần tự $(1 - P)$ trong Định luật Amdahl, hai nguyên nhân thực tế nào thường làm giảm tốc độ tăng tốc (speedup) của chương trình song song?",
     "options": [
-      "Mất cân bằng tải (Load imbalance) và tranh chấp tài nguyên/đồng bộ (Resource contention & Synchronization overhead)",
       "Đặt tên biến quá dài và viết nhiều chú thích trong mã nguồn",
-      "Dùng kiểu `long long` thay cho `int`",
-      "Biên dịch với cờ `-Wall`"
+      "Biên dịch với cờ `-Wall`",
+      "Mất cân bằng tải (Load imbalance) và tranh chấp tài nguyên/đồng bộ (Resource contention & Synchronization overhead)",
+      "Dùng kiểu `long long` thay cho `int`"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "Slide APT05 lưu ý: Định luật Amdahl lý thuyết chưa tính tới load imbalance (luồng xong sớm phải đợi luồng nặng nhất) và resource contention (tranh chấp mutex, bus bộ nhớ, cache)."
   },
   {
@@ -2230,8 +2230,8 @@
     "options": [
       "Domain Decomposition chia theo dữ liệu (mỗi tác vụ xử lý một mảnh dữ liệu); Functional Decomposition chia theo chức năng/công việc (mỗi tác vụ làm một khâu khác nhau)",
       "Domain Decomposition chỉ dùng cho mạng internet; Functional Decomposition chỉ dùng cho lập trình hàm",
-      "Hai khái niệm là một",
-      "Domain Decomposition không thể kết hợp với Pthreads"
+      "Domain Decomposition không thể kết hợp với Pthreads",
+      "Hai khái niệm là một"
     ],
     "answer": 0,
     "explain": "Slide APT05: Domain decomposition phân rã miền dữ liệu (mảng, ma trận, ảnh), còn Functional decomposition phân rã theo tác vụ chức năng (ví dụ 1 luồng đọc dữ liệu, 1 luồng xử lý, 1 luồng hiển thị)."
@@ -2245,12 +2245,12 @@
     "source": "Chương 5 · Trách nhiệm của lập trình viên",
     "question": "Trong mô hình lập trình Threads (Pthreads) và Message Passing (MPI), ai chịu trách nhiệm xác định phần việc nào chạy song song và xử lý đồng bộ/giao tiếp?",
     "options": [
-      "Lập trình viên phải tự thiết kế phân hoạch, đồng bộ hoặc truyền thông điệp tường minh (tự động song song hóa của trình biên dịch hiện vẫn rất hạn chế)",
-      "Hệ điều hành tự động biến mọi vòng lặp C tuần tự thành đa luồng hoàn hảo",
+      "Không cần ai làm vì CPU tự chia mã nguồn C",
       "Trình liên kết (Linker) tự thêm mutex vào mọi biến",
-      "Không cần ai làm vì CPU tự chia mã nguồn C"
+      "Lập trình viên phải tự thiết kế phân hoạch, đồng bộ hoặc truyền thông điệp tường minh (tự động song song hóa của trình biên dịch hiện vẫn rất hạn chế)",
+      "Hệ điều hành tự động biến mọi vòng lặp C tuần tự thành đa luồng hoàn hảo"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "Slide APT05: Automatic parallelization of serial programs có thành công rất hạn chế; lập trình viên chịu trách nhiệm chính trong việc phát hiện tính song song, phân hoạch, đồng bộ và cân bằng tải."
   },
   {
@@ -2262,12 +2262,12 @@
     "source": "Chương 6 · 3 vấn đề Cache khi nhân ma trận song song",
     "question": "Theo Slide APT06, phiên bản nhân ma trận song song ngây thơ (`i-j-k`) gặp 3 vấn đề nghiêm trọng nào liên quan đến phân cấp bộ nhớ?",
     "options": [
+      "Không thể tính trên ma trận vuông kích thước chẵn",
       "Cache inefficiency (hàng A và cột B vượt dung lượng cache), Poor spatial locality (duyệt ma trận B theo cột), và False sharing",
-      "Tràn stack, thiếu đĩa cứng, và lỗi cú pháp con trỏ",
       "Thiếu biến toàn cục, không có `fork()`, và tràn `pipe()`",
-      "Không thể tính trên ma trận vuông kích thước chẵn"
+      "Tràn stack, thiếu đĩa cứng, và lỗi cú pháp con trỏ"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "Slide APT06 nêu đích danh 3 vấn đề: Cache inefficiency, Poor spatial locality (vì C lưu mảng 2D theo row-major nên truy cập `B[k][j]` nhảy bước `N` phần tử gây cache miss liên tục), và False sharing."
   },
   {
@@ -2279,12 +2279,12 @@
     "source": "Chương 6 · Bản chất False Sharing",
     "question": "Hiện tượng **False Sharing** (chia sẻ giả) trong lập trình đa luồng là gì?",
     "options": [
-      "Nhiều luồng trên các lõi CPU khác nhau cập nhật các biến ĐỘC LẬP nhưng lại nằm chung trong cùng một dòng cache (cache line, thường 64 byte), gây vô hiệu hóa cache liên tục và giảm tốc độ nặng nề",
       "Hai luồng cùng sửa chung một biến toàn cục mà quên dùng mutex",
+      "Nhiều luồng trên các lõi CPU khác nhau cập nhật các biến ĐỘC LẬP nhưng lại nằm chung trong cùng một dòng cache (cache line, thường 64 byte), gây vô hiệu hóa cache liên tục và giảm tốc độ nặng nề",
       "Một luồng đọc dữ liệu từ ổ cứng thay vì RAM",
       "Hai tiến trình chia sẻ chung một tệp trên đĩa"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "Dù logic không chia sẻ biến (ví dụ `shared_cnt[0]++` và `shared_cnt[1]++` là 2 phần tử riêng), chúng nằm sát nhau trong cùng 1 cache line 64 byte → giao thức nhất quán cache (cache coherence) phải đẩy đi đẩy lại cache line giữa các lõi!"
   },
   {
@@ -2296,12 +2296,12 @@
     "source": "Chương 6 · Kỹ thuật chống False Sharing",
     "question": "Hai cách khắc phục hiệu quả hiện tượng False Sharing giữa các luồng (Slide APT06) là gì?",
     "options": [
-      "Tính vào biến cục bộ rồi ghi 1 lần khi xong, HOẶC thêm đệm (Padding) kích thước `CACHE_LINE_SIZE = 64` byte để mỗi phần tử nằm trên một cache line riêng",
+      "Tắt bộ nhớ đệm L1 Cache của CPU",
       "Khóa thêm nhiều mutex bên trong vòng lặp",
-      "Dùng kiểu `char` thay cho `int` để các biến nằm sát nhau hơn nữa",
-      "Tắt bộ nhớ đệm L1 Cache của CPU"
+      "Tính vào biến cục bộ rồi ghi 1 lần khi xong, HOẶC thêm đệm (Padding) kích thước `CACHE_LINE_SIZE = 64` byte để mỗi phần tử nằm trên một cache line riêng",
+      "Dùng kiểu `char` thay cho `int` để các biến nằm sát nhau hơn nữa"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "Slide APT06 minh họa `typedef struct { int value; char padding[64 - sizeof(int)]; } padded_int;` giúp mỗi luồng sở hữu trọn 1 cache line 64 byte riêng biệt."
   },
   {
@@ -2313,12 +2313,12 @@
     "source": "Chương 6 · Cache Blocking (Tiling)",
     "question": "Ý tưởng cốt lõi của kỹ thuật **Cache Blocking (Tiling)** khi nhân hai ma trận lớn $N \\times N$ (`CR-32`, Slide APT06) là gì?",
     "options": [
-      "Chia ma trận thành các khối con kích thước `B_tile x B_tile` đủ nhỏ để nằm gọn trong bộ nhớ Cache L1/L2, xử lý trọn từng khối để tái sử dụng dữ liệu tối đa trước khi bị đẩy khỏi Cache",
-      "Giảm độ phức tạp thuật toán từ $O(N^3)$ xuống $O(N^2)$",
       "Lưu ma trận ra ổ đĩa cứng theo từng tệp nhỏ",
-      "Chỉ nhân các phần tử nằm trên đường chéo chính"
+      "Chỉ nhân các phần tử nằm trên đường chéo chính",
+      "Giảm độ phức tạp thuật toán từ $O(N^3)$ xuống $O(N^2)$",
+      "Chia ma trận thành các khối con kích thước `B_tile x B_tile` đủ nhỏ để nằm gọn trong bộ nhớ Cache L1/L2, xử lý trọn từng khối để tái sử dụng dữ liệu tối đa trước khi bị đẩy khỏi Cache"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "Cache Blocking vẫn giữ số phép nhân là $O(N^3)$ nhưng tăng mạnh tỉ lệ trúng cache (cache hit rate) nhờ tận dụng tính cục bộ thời gian và không gian trong từng khối `BLOCK_SIZE` (thường 32 hoặc 64 cho L1 32KB)."
   },
   {
@@ -2331,8 +2331,8 @@
     "question": "Trong ngôn ngữ C (lưu ma trận 2D theo hàng — row-major), vì sao đổi thứ tự 3 vòng lặp nhân ma trận từ `i-j-k` sang `i-k-j` lại giúp tăng tốc độ đáng kể?",
     "options": [
       "Ở vòng trong cùng theo `j`, cả `C[i][j]` và `B[k][j]` đều truy cập liên tiếp liền kề trong bộ nhớ (stride = 1), tối đa hóa spatial locality và tận dụng trọn cache line",
-      "Vì vòng `i-k-j` thực hiện ít phép nhân hơn một nửa so với `i-j-k`",
       "Vì trình biên dịch GCC không hỗ trợ vòng `i-j-k`",
+      "Vì vòng `i-k-j` thực hiện ít phép nhân hơn một nửa so với `i-j-k`",
       "Vì `A[i][k]` không cần truy cập nữa"
     ],
     "answer": 0,
@@ -2347,12 +2347,12 @@
     "source": "Chương 6 · Nhân ma trận song song theo hàng (CR-30)",
     "question": "Khi nhân ma trận $C = A \\times B$ song song bằng cách chia các hàng của $C$ cho `T` luồng (`CR-30`, Lab 5 Bài 4), vì sao KHÔNG cần dùng `pthread_mutex_t` trong quá trình tính `C[i][j]`?",
     "options": [
-      "Vì `A` và `B` chỉ được đọc (read-only), còn mỗi luồng chỉ ghi vào dải hàng `C[i][...]` riêng biệt không giao nhau với bất kỳ luồng nào khác",
       "Vì mảng 2 chiều trong C tự động có khóa mutex",
-      "Vì nhân ma trận không có phép cộng",
-      "Vì các luồng luôn chạy nối tiếp nhau"
+      "Vì các luồng luôn chạy nối tiếp nhau",
+      "Vì `A` và `B` chỉ được đọc (read-only), còn mỗi luồng chỉ ghi vào dải hàng `C[i][...]` riêng biệt không giao nhau với bất kỳ luồng nào khác",
+      "Vì nhân ma trận không có phép cộng"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "Data race chỉ xảy ra khi có ít nhất 1 thao tác GHI đồng thời với thao tác đọc/ghi khác trên CÙNG ô nhớ. Đọc đồng thời `A, B` và ghi vào các vùng tách rời của `C` là 100% an toàn không cần khóa."
   },
   {
@@ -2364,12 +2364,12 @@
     "source": "Chương 6 · Độ phức tạp nhân ma trận & Strassen",
     "question": "Độ phức tạp tính toán của thuật toán nhân ma trận $N \\times N$ chuẩn và thuật toán Strassen lần lượt là gì?",
     "options": [
-      "$O(N^3)$ và $O(N^{\\log_2 7}) \\approx O(N^{2.81})$",
-      "$O(N^2)$ và $O(N \\log N)$",
       "$O(N^3)$ và $O(N^2)$",
-      "$O(2^N)$ và $O(N^3)$"
+      "$O(N^2)$ và $O(N \\log N)$",
+      "$O(2^N)$ và $O(N^3)$",
+      "$O(N^3)$ và $O(N^{\\log_2 7}) \\approx O(N^{2.81})$"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "Slide APT06: nhân ma trận chuẩn tốn $O(N^3)$ (kể cả khi chia 4 khối con $C_{11}, C_{12}, C_{21}, C_{22}$ dùng 8 phép nhân con vẫn là $O(N^3)$). Strassen giảm từ 8 xuống 7 phép nhân ma trận con nên đạt $O(N^{\\log_2 7}) \\approx O(N^{2.81})$."
   },
   {
@@ -2381,12 +2381,12 @@
     "source": "Chương 6 · Phân cấp bộ nhớ (Memory Hierarchy)",
     "question": "Sắp xếp các tầng bộ nhớ sau theo thứ tự TỐC ĐỘ TRUY CẬP giảm dần (từ nhanh nhất đến chậm nhất theo Slide APT06):",
     "options": [
-      "Thanh ghi (Registers) → L1 Cache → L2 Cache → RAM (DRAM) → Ổ đĩa (Disk)",
       "L1 Cache → Thanh ghi → RAM → L2 Cache → Ổ đĩa",
+      "Thanh ghi (Registers) → L1 Cache → L2 Cache → RAM (DRAM) → Ổ đĩa (Disk)",
       "RAM → L1 Cache → L2 Cache → Thanh ghi → Ổ đĩa",
       "Ổ đĩa → RAM → L2 Cache → L1 Cache → Thanh ghi"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "Theo Slide APT06: Registers (~0.5 cycle) → L1 Cache (~1s cycles) → L2 Cache (~10s cycles) → Main Memory DRAM (~100s cycles) → Secondary Disk (~10.000s+ cycles)."
   },
   {
@@ -2398,12 +2398,12 @@
     "source": "Chương 6 · Ngưỡng tuần tự trong Parallel Quicksort",
     "question": "Trong thuật toán Parallel Quicksort (`CR-31`, Lab 5 Bài 5, Slide APT06), vì sao với các phân đoạn nhỏ ($\\le \\text{threshold}$) ta phải chuyển sang Quicksort TUẦN TỰ thay vì tiếp tục gọi `pthread_create()`?",
     "options": [
-      "Vì chi phí tạo, lập lịch và thu hồi luồng (`pthread_create`/`pthread_join`) sẽ lớn hơn nhiều lần so với thời gian sắp xếp đoạn nhỏ, đồng thời tránh tạo hàng chục nghìn luồng làm cạn tài nguyên hệ thống",
       "Vì Quicksort không thể sắp xếp mảng nhỏ hơn 100 phần tử",
-      "Vì `pthread_create()` bị lỗi nếu mảng chứa số âm",
-      "Vì phân đoạn nhỏ không thể chọn được pivot"
+      "Vì phân đoạn nhỏ không thể chọn được pivot",
+      "Vì chi phí tạo, lập lịch và thu hồi luồng (`pthread_create`/`pthread_join`) sẽ lớn hơn nhiều lần so với thời gian sắp xếp đoạn nhỏ, đồng thời tránh tạo hàng chục nghìn luồng làm cạn tài nguyên hệ thống",
+      "Vì `pthread_create()` bị lỗi nếu mảng chứa số âm"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "Cả ngưỡng kích thước `threshold` và giới hạn độ sâu `max_depth` đều nhằm giới hạn số lượng luồng sinh ra (tối đa $\\le 2^{\\text{max\\_depth}}$) để chi phí quản lý luồng không lấn át lợi ích song song."
   },
   {
@@ -2432,12 +2432,12 @@
     "source": "Chương 6 · Độ sâu max_depth trong CR-31",
     "question": "Trong bài `CR-31` (Parallel Quicksort với `max_depth = 3`), nếu tại mỗi tầng đệ quy thỏa mãn `depth < max_depth` ta sinh 1 luồng con xử lý nhánh trái và luồng hiện tại tự xử lý nhánh phải, tổng số luồng hoạt động đồng thời tối đa là bao nhiêu?",
     "options": [
-      "8 luồng ($2^3$)",
       "3 luồng",
+      "8 luồng ($2^3$)",
       "6 luồng",
       "100.000 luồng"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "Cây nhị phân độ sâu `max_depth = 3` có tối đa $2^3 = 8$ lá chạy song song đồng thời (luồng chính + 7 luồng con sinh thêm), rất vừa vặn với CPU 8 lõi!"
   },
   {
@@ -2449,12 +2449,12 @@
     "source": "Chương 6 · Xử lý biên khi N không chia hết cho B_tile",
     "question": "Trong vòng lặp Cache Blocking (`for (int jj = 0; jj < N; jj += B_tile)`), điều kiện biên đúng của vòng lặp con bên trong là gì để không bị truy cập tràn mảng khi `N` không chia hết cho `B_tile`?",
     "options": [
-      "`for (int j = jj; j < jj + B_tile && j < N; j++)`",
       "`for (int j = jj; j < jj + B_tile; j++)`",
+      "`for (int j = jj; j <= N; j++)`",
       "`for (int j = 0; j < B_tile; j++)`",
-      "`for (int j = jj; j <= N; j++)`"
+      "`for (int j = jj; j < jj + B_tile && j < N; j++)`"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "Khối cuối cùng ở biên ma trận có thể có kích thước nhỏ hơn `B_tile`. Điều kiện kép `j < jj + B_tile && j < N` (tương tự cho `i` và `k`) đảm bảo không bao giờ truy cập vượt `N - 1`."
   },
   {
@@ -2483,12 +2483,12 @@
     "source": "Chương 6 · Hiệu năng Parallel Quicksort (Slide APT06)",
     "question": "Trong thực nghiệm Parallel Quicksort sắp xếp $2^{27}$ số ngẫu nhiên ở Slide APT06, điều gì xảy ra nếu ta chọn `serial fraction` (ngưỡng tuần tự) quá NHỎ hoặc quá LỚN?",
     "options": [
-      "Quá nhỏ → sinh quá nhiều task/luồng gây tốn overhead; quá lớn → thiếu độ song song (phần tuần tự lớn) làm giảm speedup; cần chọn điểm cân bằng ở giữa",
       "Càng nhỏ tốc độ càng tăng vô hạn",
-      "Càng lớn tốc độ càng nhanh hơn",
-      "Ngưỡng tuần tự không ảnh hưởng tới tốc độ chạy"
+      "Quá nhỏ → sinh quá nhiều task/luồng gây tốn overhead; quá lớn → thiếu độ song song (phần tuần tự lớn) làm giảm speedup; cần chọn điểm cân bằng ở giữa",
+      "Ngưỡng tuần tự không ảnh hưởng tới tốc độ chạy",
+      "Càng lớn tốc độ càng nhanh hơn"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "Slide APT06 cho thấy đường cong speedup đạt đỉnh (6.84x) ở ngưỡng cân bằng giữa độ song song và chi phí quản lý luồng."
   },
   {
@@ -2500,12 +2500,12 @@
     "source": "Chương 6 · Giải phóng tham số truyền cho luồng trong Quicksort",
     "question": "Trong hàm `sort_thread(void *vargp)` của Parallel Quicksort (Slide APT06), nếu luồng cha cấp phát động `SortArg *arg = malloc(sizeof(SortArg))` trước `pthread_create()`, ta cần đảm bảo điều gì để không bị rò rỉ bộ nhớ (memory leak)?",
     "options": [
-      "Đọc hết các trường từ `arg` rồi gọi `free(arg)` (hoặc cấp phát `SortArg` trên stack của cha rồi gọi `pthread_join()` trước khi cha thoát khỏi scope)",
+      "Dùng `close(arg)` để giải phóng",
       "Không bao giờ được gọi `free(arg)` trong đa luồng",
-      "Gọi `free(arg)` ngay TRƯỚC khi gọi `pthread_create()`",
-      "Dùng `close(arg)` để giải phóng"
+      "Đọc hết các trường từ `arg` rồi gọi `free(arg)` (hoặc cấp phát `SortArg` trên stack của cha rồi gọi `pthread_join()` trước khi cha thoát khỏi scope)",
+      "Gọi `free(arg)` ngay TRƯỚC khi gọi `pthread_create()`"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "Nếu gọi `pthread_join()` ngay trong cùng hàm trước khi return (như mẫu đơn giản của `CR-31`), truyền `&left_arg` nằm trên stack của cha là gọn nhất và không cần `malloc/free`! Nếu dùng `malloc` thì bắt buộc `free` sau khi dùng xong."
   },
   {
@@ -2517,12 +2517,12 @@
     "source": "Chương 6 · Tràn kiểu int khi nhân ma trận (CR-30)",
     "question": "Cho ma trận $A$ ($100 \\times 100$) và $B$ ($100 \\times 100$) với mỗi phần tử trong $[-1000, 1000]$. Giá trị cực đại của một phần tử $C[i][j]$ là bao nhiêu và nên dùng kiểu dữ liệu nào?",
     "options": [
-      "$100 \\times 10^6 = 10^8$ (với $K$ lớn hơn dễ vượt $2 \\times 10^9$ của `int`, nên dùng `long long` theo đúng yêu cầu chuẩn của `CR-30` và `CR-32`)",
-      "Tối đa 1000 nên chỉ cần kiểu `short`",
       "Tối đa 255 nên chỉ cần `unsigned char`",
-      "Phải dùng kiểu `float`"
+      "Tối đa 1000 nên chỉ cần kiểu `short`",
+      "Phải dùng kiểu `float`",
+      "$100 \\times 10^6 = 10^8$ (với $K$ lớn hơn dễ vượt $2 \\times 10^9$ của `int`, nên dùng `long long` theo đúng yêu cầu chuẩn của `CR-30` và `CR-32`)"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "Khi tính tích vô hướng hay nhân ma trận, tích `A[i][k] * B[k][j]` nên ép kiểu `(long long)A[i][k] * B[k][j]` trước khi cộng vào `long long sum` để tuyệt đối không bao giờ tràn 32-bit `int`."
   },
   {
@@ -2536,8 +2536,8 @@
     "options": [
       "64 byte",
       "4 byte",
-      "8 byte",
-      "4096 byte"
+      "4096 byte",
+      "8 byte"
     ],
     "answer": 0,
     "explain": "Một cache line chuẩn là **64 byte** (chứa được 16 số `int` 4-byte hoặc 8 số `long long` 8-byte). (Còn 4096 byte = 4 KB là kích thước 1 trang bộ nhớ ảo — Page Size.)"
@@ -2551,12 +2551,12 @@
     "source": "Chương 6 · Trường hợp xấu nhất của Quicksort",
     "question": "Nếu mảng đầu vào đã được sắp xếp sẵn tăng dần và Quicksort luôn chọn phần tử cuối làm pivot mà không chọn pivot giữa/ngẫu nhiên, độ phức tạp thời gian của Quicksort suy biến thành bao nhiêu?",
     "options": [
-      "$O(n^2)$",
+      "$O(\\log n)$",
       "$O(n \\log n)$",
       "$O(n)$",
-      "$O(\\log n)$"
+      "$O(n^2)$"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "Nếu mảng đã sắp xếp sẵn (rất hay có trong test ẩn!), chọn pivot đầu/cuối làm phân hoạch cực lệch ($0$ và $n-1$) gây $O(n^2)$ và tràn stack đệ quy. Chọn **pivot ở giữa `a[(L + R) / 2]`** (hoặc median-of-three) giúp chạy $O(n \\log n)$ cực ổn định!"
   },
   {
@@ -2585,12 +2585,12 @@
     "source": "Chương 7 · Divide & Conquer vs Dynamic Programming",
     "question": "Sự khác biệt bản chất nhất giữa Chia để trị (Divide & Conquer như Merge Sort) và Quy hoạch động (Dynamic Programming) là gì?",
     "options": [
-      "Chia để trị giải các bài toán con ĐỘC LẬP (không lặp lại); Quy hoạch động giải các bài toán con GỐI NHAU (lặp lại nhiều lần) bằng cách lưu trữ kết quả trung gian để tái sử dụng",
       "Chia để trị luôn nhanh hơn Quy hoạch động",
       "Quy hoạch động không bao giờ dùng được đệ quy",
+      "Chia để trị giải các bài toán con ĐỘC LẬP (không lặp lại); Quy hoạch động giải các bài toán con GỐI NHAU (lặp lại nhiều lần) bằng cách lưu trữ kết quả trung gian để tái sử dụng",
       "Chia để trị luôn tốn $O(2^n)$ thời gian"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "Slide APT07: Merge Sort/Quicksort chia thành các mảng con không giao nhau (independent subproblems). Fibonacci/Rod Cutting/LCS lặp đi lặp lại cùng trạng thái con nên DP lưu kết quả giảm từ hàm mũ xuống đa thức."
   },
   {
@@ -2602,12 +2602,12 @@
     "source": "Chương 7 · Bài toán KHÔNG có Optimal Substructure",
     "question": "Theo Slide APT07, bài toán nào dưới đây KHÔNG có tính chất cấu trúc con tối ưu (Optimal Substructure)?",
     "options": [
-      "Tìm đường đi đơn dài nhất (Longest simple path) trên đồ thị có chu trình (và các bài toán lý thuyết trò chơi như cờ vua)",
       "Tìm đường đi ngắn nhất từ một đỉnh (Single-source shortest path) với trọng số dương",
       "Chuỗi con chung dài nhất (LCS)",
-      "Bài toán cái túi 0/1 (0/1 Knapsack)"
+      "Bài toán cái túi 0/1 (0/1 Knapsack)",
+      "Tìm đường đi đơn dài nhất (Longest simple path) trên đồ thị có chu trình (và các bài toán lý thuyết trò chơi như cờ vua)"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "Slide APT07 liệt kê rõ: Shortest path, LCS, Knapsack CÓ optimal substructure; còn Longest simple path (do ràng buộc không được đi qua đỉnh trùng lặp khiến hai đoạn con phụ thuộc nhau) và cờ vua/poker KHÔNG có."
   },
   {
@@ -2620,8 +2620,8 @@
     "question": "So sánh hai cách cài đặt Quy hoạch động: Memoization (Top-Down) và Tabulation (Bottom-Up):",
     "options": [
       "Memoization dùng đệ quy từ bài toán lớn đi xuống và chỉ tính trạng thái nào cần dùng (tốn stack đệ quy); Tabulation dùng vòng lặp đi từ trường hợp cơ sở lên bài toán lớn (không tốn stack đệ quy)",
-      "Memoization dùng vòng lặp; Tabulation dùng đệ quy",
       "Tabulation có độ phức tạp $O(2^n)$ còn Memoization là $O(n)$",
+      "Memoization dùng vòng lặp; Tabulation dùng đệ quy",
       "Memoization không cần mảng lưu kết quả trung gian"
     ],
     "answer": 0,
@@ -2637,8 +2637,8 @@
     "question": "Độ phức tạp thời gian của thuật toán tính $F(n)$ bằng đệ quy thuần (brute force) và bằng DP Memoization/Tabulation lần lượt là bao nhiêu?",
     "options": [
       "$O(2^n)$ (chính xác hơn $O(\\phi^n)$) và $O(n)$",
-      "$O(n^2)$ và $O(\\log n)$",
       "$O(n)$ và $O(1)$",
+      "$O(n^2)$ và $O(\\log n)$",
       "$O(n!)$ và $O(n^2)$"
     ],
     "answer": 0,
@@ -2653,12 +2653,12 @@
     "source": "Chương 7 · Giới hạn kiểu long long cho Fibonacci (CR-41)",
     "question": "Số Fibonacci thứ $n$ lớn nhất vẫn lưu vừa không tràn trong kiểu `long long` có dấu 64-bit (giá trị tối đa $\\approx 9.22 \\times 10^{18}$) là tại $n$ bằng bao nhiêu?",
     "options": [
-      "$n = 92$ ($F(92) = 7540113804746346429$)",
       "$n = 40$",
-      "$n = 50$",
-      "$n = 100$"
+      "$n = 92$ ($F(92) = 7540113804746346429$)",
+      "$n = 100$",
+      "$n = 50$"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "$F(92) \\approx 7.54 \\times 10^{18} < 2^{63} - 1$, còn $F(93) \\approx 1.22 \\times 10^{19}$ đã vượt `LLONG_MAX`. Đó là lý do ràng buộc của `CR-41` là `0 <= n <= 92`."
   },
   {
@@ -2670,12 +2670,12 @@
     "source": "Chương 7 · Công thức truy hồi Rod Cutting",
     "question": "Trong bài toán Cắt thanh gỗ chiều dài $n$ với bảng giá $p[1..n]$ (Slide APT07), hệ thức truy hồi tính doanh thu tối đa $r_n$ dựa trên lát cắt đầu tiên dài $i$ (đoạn trái dài $i$ bán nguyên, đoạn phải dài $n-i$ cắt tối ưu tiếp) là gì?",
     "options": [
-      "$r_n = \\max_{1 \\le i \\le n} (p_i + r_{n - i})$, với $r_0 = 0$",
       "$r_n = \\min_{1 \\le i \\le n} (p_i + r_{n - i})$, với $r_0 = 0$",
-      "$r_n = p_n + r_{n - 1}$",
-      "$r_n = \\max(p_1, p_2, \\dots, p_n)$"
+      "$r_n = \\max(p_1, p_2, \\dots, p_n)$",
+      "$r_n = \\max_{1 \\le i \\le n} (p_i + r_{n - i})$, với $r_0 = 0$",
+      "$r_n = p_n + r_{n - 1}$"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "Slide APT07: cố định đoạn đầu không cắt thêm có giá $p[i]$ và tối ưu phần còn lại dài $n - i$ bằng $r[n - i]$. Độ phức tạp của DP Rod Cutting là $O(n^2)$ (giảm từ $O(2^{n-1})$ vét cạn)."
   },
   {
@@ -2687,12 +2687,12 @@
     "source": "Chương 7 · Bẫy truy vết Rod Cutting (Slide APT07 & Đề cũ)",
     "question": "Khi cài Extended Rod Cutting kèm truy vết mảng `s[j]` (`while (n > 0) { printf(\"%d \", s[n]); n -= s[n]; }`), điều gì xảy ra nếu ta viết `p[i] + r[j - i]` đúng chuẩn so với viết sai thành `r[i] + r[j - i]`?",
     "options": [
-      "Dùng `p[i] + r[j - i]` đảm bảo `s[j] = i` là một đoạn NGUYÊN không cần cắt tiếp nên vòng `while` truy vết ra đúng đủ các đoạn; còn dùng `r[i] + r[j - i]` có thể làm `s[j]` là đoạn ghép chưa cắt hết khiến vòng `while` bỏ sót vết cắt!",
       "Hai cách viết luôn cho mảng `s[]` giống hệt nhau",
       "Dùng `r[i] + r[j - i]` nhanh hơn về độ phức tạp $O(n)$",
-      "Dùng `p[i] + r[j - i]` không tính được trường hợp để nguyên thanh gỗ"
+      "Dùng `p[i] + r[j - i]` không tính được trường hợp để nguyên thanh gỗ",
+      "Dùng `p[i] + r[j - i]` đảm bảo `s[j] = i` là một đoạn NGUYÊN không cần cắt tiếp nên vòng `while` truy vết ra đúng đủ các đoạn; còn dùng `r[i] + r[j - i]` có thể làm `s[j]` là đoạn ghép chưa cắt hết khiến vòng `while` bỏ sót vết cắt!"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "Đây là bẫy cực tinh vi từng xuất hiện trong lời giải đề cũ! Với `i = j`, `p[j] + r[0] = p[j]` đã bao hàm luôn trường hợp không cắt thanh gỗ, đồng thời bảo đảm `s[j]` luôn là độ dài một miếng bán trực tiếp."
   },
   {
@@ -2704,12 +2704,12 @@
     "source": "Chương 7 · Truy vết Rod Cutting (Slide APT07 & CR-39)",
     "question": "Cho bảng giá $p[1..8] = [1, 5, 8, 9, 10, 17, 17, 20]$ và quy ước cập nhật nghiêm ngặt `>` (ưu tiên đoạn đầu nhỏ nhất khi hòa). Với thanh gỗ dài $n = 8$, doanh thu tối đa và dãy các đoạn cắt truy vết được lần lượt là gì?",
     "options": [
-      "22 và `2 6`",
       "20 và `8`",
-      "22 và `3 5`",
-      "21 và `1 7`"
+      "22 và `2 6`",
+      "21 và `1 7`",
+      "22 và `3 5`"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "Cắt thành 2 đoạn dài `2` (giá 5) và `6` (giá 17) cho tổng doanh thu `5 + 17 = 22` (cao hơn để nguyên dài 8 chỉ được 20). Khi duyệt `i = 1..8`, `i = 2` đạt `5 + r[6] = 22` trước `i = 6` nên với dấu `>`, `s[8] = 2`, tiếp theo `s[6] = 6` → in `2 6`."
   },
   {
@@ -2721,12 +2721,12 @@
     "source": "Chương 7 · Leo cầu thang (CR-33)",
     "question": "Bài toán leo cầu thang (`CR-33`): từ bậc 0 (chi phí 0), mỗi bước lên 1 hoặc 2 bậc, chi phí các bậc $1..5$ là `[10, 15, 20, 5, 10]`. Chi phí nhỏ nhất để đặt chân tới ĐÚNG bậc 5 là bao nhiêu?",
     "options": [
-      "30 (`0 → 2 (15) → 4 (5) → 5 (10)`)",
-      "25",
       "35",
-      "40"
+      "40",
+      "30 (`0 → 2 (15) → 4 (5) → 5 (10)`)",
+      "25"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "`dp[0]=0`, `dp[1]=10`, `dp[2]=15+min(0,10)=15`, `dp[3]=20+min(10,15)=30`, `dp[4]=5+min(15,30)=20`, `dp[5]=10+min(30,20)=30`."
   },
   {
@@ -2740,8 +2740,8 @@
     "options": [
       "`dp[i][j] = (dp[i-1][j] + dp[i][j-1]) % 1000000007` (ô có vật cản đặt `dp[i][j] = 0`); đặc biệt kiểm tra nếu ô `(1,1)` hoặc `(M,N)` có vật cản thì kết quả là `0`",
       "`dp[i][j] = dp[i-1][j-1] + 1`",
-      "Chỉ cần lấy modulo `1000000007` một lần duy nhất ở lúc `printf`",
-      "Ô vật cản đặt `dp[i][j] = -1`"
+      "Ô vật cản đặt `dp[i][j] = -1`",
+      "Chỉ cần lấy modulo `1000000007` một lần duy nhất ở lúc `printf`"
     ],
     "answer": 0,
     "explain": "Số đường đi tăng theo hệ số nhị thức rất nhanh nên PHẢI lấy `% 1000000007` ở mọi phép cộng để không tràn `int`/`long long`, và phải gán `0` tại mọi ô có vật cản (kể cả ô xuất phát `(1,1)`)."
@@ -2755,12 +2755,12 @@
     "source": "Chương 7 · Coin Change: Vì sao Tham lam sai? (CR-36)",
     "question": "Với các mệnh giá đồng xu `[1, 5, 7]` và số tiền cần đổi $S = 11$, thuật toán Tham lam (luôn chọn đồng xu lớn nhất trước) cho kết quả bao nhiêu đồng, và Quy hoạch động cho kết quả tối ưu bao nhiêu đồng?",
     "options": [
+      "Không thể đổi được số tiền 11",
       "Tham lam: 5 đồng (`7+1+1+1+1`); DP tối ưu: 3 đồng (`5+5+1`)",
-      "Cả Tham lam và DP đều cho 3 đồng",
       "Tham lam: 2 đồng; DP: 3 đồng",
-      "Không thể đổi được số tiền 11"
+      "Cả Tham lam và DP đều cho 3 đồng"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "Tham lam chọn ngay `7`, còn `4` phải dùng bốn đồng `1` (tổng 5 đồng). DP xét mọi mệnh giá `dp[x] = min(dp[x], dp[x - c] + 1)` tìm ra `5 + 5 + 1 = 11` chỉ tốn **3 đồng**!"
   },
   {
@@ -2773,8 +2773,8 @@
     "question": "Khi cài đặt Coin Change (`CR-36`), nếu khởi tạo `dp[x] = INT_MAX` rồi viết `dp[x] = min(dp[x], dp[x - c] + 1)` mà không kiểm tra `dp[x - c] != INT_MAX`, lỗi nghiêm trọng nào xảy ra?",
     "options": [
       "Tràn số nguyên có dấu (Signed integer overflow): `INT_MAX + 1` biến thành `INT_MIN` (số âm cực lớn), khiến `min()` chọn nhầm giá trị âm và làm sai toàn bộ bảng DP",
-      "Không có lỗi vì `INT_MAX + 1` vẫn bằng `INT_MAX`",
       "Trình biên dịch tự đổi `INT_MAX` sang vô cực toán học",
+      "Không có lỗi vì `INT_MAX + 1` vẫn bằng `INT_MAX`",
       "Chỉ làm chậm chương trình một chút"
     ],
     "answer": 0,
@@ -2789,12 +2789,12 @@
     "source": "Chương 7 · 0/1 Knapsack 1D duyệt ngược vs duyệt xuôi (CR-37)",
     "question": "Khi tối ưu bài toán Balo 0/1 (`0/1 Knapsack`) bằng mảng 1 chiều `dp[0..W]`, tại sao với mỗi đồ vật `(w, v)` ta BẮT BUỘC phải duyệt vòng trọng lượng `j` NGƯỢC từ `W` về `w`?",
     "options": [
+      "Duyệt xuôi hay duyệt ngược đều cho kết quả giống hệt nhau",
       "Để đảm bảo `dp[j - w]` là giá trị của tầng TRƯỚC (chưa chọn vật hiện tại), nhờ đó mỗi đồ vật chỉ được chọn tối đa 1 lần; nếu duyệt xuôi từ `w` lên `W` sẽ trở thành Unbounded Knapsack (chọn 1 vật nhiều lần)!",
-      "Vì mảng C chỉ cho phép duyệt từ cuối về đầu",
       "Để tiết kiệm gấp đôi thời gian tính toán",
-      "Duyệt xuôi hay duyệt ngược đều cho kết quả giống hệt nhau"
+      "Vì mảng C chỉ cho phép duyệt từ cuối về đầu"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "Đây là điểm phân biệt kinh điển giữa **0/1 Knapsack** (duyệt ngược `for (int j = W; j >= w; j--)`) và **Unbounded Knapsack** (duyệt xuôi `for (int j = w; j <= W; j++)`)."
   },
   {
@@ -2823,12 +2823,12 @@
     "source": "Chương 7 · Công thức chuyển trạng thái LCS (CR-38)",
     "question": "Trong bài toán Chuỗi con chung dài nhất (LCS) của hai chuỗi $X[0..m-1]$ và $Y[0..n-1]$, công thức tính `dp[i][j]` (độ dài LCS của `i` ký tự đầu của $X$ và `j` ký tự đầu của $Y$) là gì?",
     "options": [
-      "Nếu `X[i-1] == Y[j-1]` thì `dp[i][j] = dp[i-1][j-1] + 1`; ngược lại `dp[i][j] = max(dp[i-1][j], dp[i][j-1])`",
-      "Nếu `X[i-1] == Y[j-1]` thì `dp[i][j] = dp[i-1][j-1] + 1`; ngược lại `dp[i][j] = 0`",
       "`dp[i][j] = dp[i-1][j] + dp[i][j-1]`",
-      "`dp[i][j] = min(dp[i-1][j], dp[i][j-1]) + 1`"
+      "`dp[i][j] = min(dp[i-1][j], dp[i][j-1]) + 1`",
+      "Nếu `X[i-1] == Y[j-1]` thì `dp[i][j] = dp[i-1][j-1] + 1`; ngược lại `dp[i][j] = 0`",
+      "Nếu `X[i-1] == Y[j-1]` thì `dp[i][j] = dp[i-1][j-1] + 1`; ngược lại `dp[i][j] = max(dp[i-1][j], dp[i][j-1])`"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "LCS (Longest Common **Subsequence**) không yêu cầu các ký tự phải nằm liên tiếp (khác với Longest Common Substring gán `0` khi khác nhau), nên khi `X[i-1] != Y[j-1]` ta kế thừa `max(dp[i-1][j], dp[i][j-1])`."
   },
   {
@@ -2840,12 +2840,12 @@
     "source": "Chương 7 · Truy vết LCS chuẩn (CR-38)",
     "question": "Cho `X = \"ACDBE\"` và `Y = \"ABCDE\"`. Theo quy tắc truy vết chuẩn của `CR-38` (từ `(m, n)`: khớp thì lấy ký tự và đi chéo; khác nhau thì `dp[i-1][j] > dp[i][j-1]` đi lên `i--`, ngược lại đi trái `j--`), độ dài và chuỗi LCS thu được là gì?",
     "options": [
-      "Độ dài 4, chuỗi `\"ACDE\"`",
       "Độ dài 3, chuỗi `\"ACE\"`",
-      "Độ dài 5, chuỗi `\"ABCDE\"`",
-      "Độ dài 4, chuỗi `\"ABDE\"`"
+      "Độ dài 4, chuỗi `\"ABDE\"`",
+      "Độ dài 4, chuỗi `\"ACDE\"`",
+      "Độ dài 5, chuỗi `\"ABCDE\"`"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "Hai chuỗi có 2 LCS độ dài 4 là `\"ACDE\"` và `\"ACBE\"` (không có `\"ABDE\"` vì `'B'` đứng sau `'D'` trong `X`). Theo quy tắc tại `(3,4)` (`D` vs `D` khớp, `(2,3)` `C` vs `C` khớp, `(1,1)` `A` vs `A` khớp), truy vết chuẩn trả về `\"ACDE\"`."
   },
   {
@@ -2857,12 +2857,12 @@
     "source": "Chương 7 · Weighted Interval Scheduling (CR-40)",
     "question": "Trong bài toán Lập lịch công việc có trọng số không chồng lấn (`CR-40`), các bước chuẩn để đạt độ phức tạp $O(n \\log n)$ là gì?",
     "options": [
-      "Sắp xếp công việc tăng dần theo thời điểm kết thúc $f_i$ (`qsort`), dùng tìm kiếm nhị phân tìm công việc $p(i)$ gần nhất có $f_{p(i)} \\le s_i$, rồi tính `dp[i] = max(dp[i-1], profit[i] + dp[p(i)])`",
-      "Sắp xếp giảm dần theo lợi nhuận $p_i$ rồi chọn tham lam mọi công việc không chồng lấn",
       "Sắp xếp tăng dần theo thời điểm bắt đầu $s_i$ rồi cộng tất cả lợi nhuận",
-      "Dùng đệ quy vét cạn $2^n$ tập con"
+      "Sắp xếp công việc tăng dần theo thời điểm kết thúc $f_i$ (`qsort`), dùng tìm kiếm nhị phân tìm công việc $p(i)$ gần nhất có $f_{p(i)} \\le s_i$, rồi tính `dp[i] = max(dp[i-1], profit[i] + dp[p(i)])`",
+      "Dùng đệ quy vét cạn $2^n$ tập con",
+      "Sắp xếp giảm dần theo lợi nhuận $p_i$ rồi chọn tham lam mọi công việc không chồng lấn"
     ],
-    "answer": 0,
+    "answer": 1,
     "explain": "Khi sắp theo $f_i$ tăng dần, tập các công việc tương thích với công việc `i` luôn là một đoạn tiền tố `1..p(i)` nên tìm được $p(i)$ bằng Binary Search trong $O(\\log n)$, tổng cộng $O(n \\log n)$."
   },
   {
@@ -2874,12 +2874,12 @@
     "source": "Chương 7 · Quy trình 4 bước Quy hoạch động (Slide APT07)",
     "question": "Theo Slide APT07, 4 bước tư duy chuẩn khi thiết kế một thuật toán Quy hoạch động lần lượt là gì?",
     "options": [
-      "1) Nhận diện bài toán con gối nhau → 2) Định nghĩa cấu trúc con tối ưu (hệ thức truy hồi) → 3) Thiết kế cấu trúc dữ liệu (mảng/bảng) lưu nghiệm con → 4) Điền bảng và trích xuất nghiệm cuối",
-      "1) Viết `fork()` → 2) Tạo `pipe()` → 3) Gọi `dup2()` → 4) Gọi `waitpid()`",
+      "1) Cấp phát `mmap()` → 2) Khóa mutex → 3) Đếm histogram → 4) Giải phóng",
       "1) Sắp xếp mảng → 2) Chọn phần tử lớn nhất → 3) Dừng ngay → 4) Không lưu bảng",
-      "1) Cấp phát `mmap()` → 2) Khóa mutex → 3) Đếm histogram → 4) Giải phóng"
+      "1) Nhận diện bài toán con gối nhau → 2) Định nghĩa cấu trúc con tối ưu (hệ thức truy hồi) → 3) Thiết kế cấu trúc dữ liệu (mảng/bảng) lưu nghiệm con → 4) Điền bảng và trích xuất nghiệm cuối",
+      "1) Viết `fork()` → 2) Tạo `pipe()` → 3) Gọi `dup2()` → 4) Gọi `waitpid()`"
     ],
-    "answer": 0,
+    "answer": 2,
     "explain": "Đó là quy trình 4 bước chuẩn trong Slide APT07 giúp chuyển hóa mọi bài toán tối ưu/đếm thành công thức DP rõ ràng."
   },
   {
@@ -2891,12 +2891,12 @@
     "source": "Chương 7 · Nguồn gốc tên gọi & ứng dụng DP",
     "question": "Thuật toán nào sau đây là ứng dụng kinh điển của Quy hoạch động được nhắc tới trong Slide APT07?",
     "options": [
-      "Tiện ích `diff` của Unix (so sánh tệp), Bellman–Ford–Moore (đường đi ngắn nhất), Needleman–Wunsch / Smith–Waterman (gióng hàng gen), và Viterbi (HMM)",
-      "Thuật toán sắp xếp nhanh Quicksort",
       "Thuật toán tìm kiếm nhị phân Binary Search",
-      "Lời gọi hệ thống `lseek()`"
+      "Thuật toán sắp xếp nhanh Quicksort",
+      "Lời gọi hệ thống `lseek()`",
+      "Tiện ích `diff` của Unix (so sánh tệp), Bellman–Ford–Moore (đường đi ngắn nhất), Needleman–Wunsch / Smith–Waterman (gióng hàng gen), và Viterbi (HMM)"
     ],
-    "answer": 0,
+    "answer": 3,
     "explain": "Slide APT07 liệt kê các ứng dụng DP nổi tiếng: Unix `diff` (dựa trên LCS), Bellman–Ford–Moore, CYK parsing, Seam carving, Needleman–Wunsch/Smith–Waterman và Viterbi."
   }
 ]

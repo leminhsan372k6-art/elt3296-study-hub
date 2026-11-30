@@ -1,10 +1,10 @@
-import { createAppState } from './core/state.js?v=17';
+import { createAppState } from './core/state.js?v=20';
 import { scrollTopInstant } from './core/dom.js';
 import { snapshotCompletions, notifyNewCompletions } from './core/progress.js?v=11';
 import { TOPICS, ORDERED_TOPIC_IDS } from '../data/book/chapters-data.js';
 import { renderTopBar, renderBookSidebar, renderSearchModal, renderVaultModal } from './ui/shell.js?v=11';
 import { renderEbookView, bindEbookView, stepBookPage, clearAutoReadTimer } from './ui/ebook-view.js?v=18';
-import { renderMcqView, bindMcqView, startMcqForChapter, startMcqForTopic, jumpToMcqById, openSavedMcqExam, prepareReturnToMcq } from './ui/mcq-view.js?v=18';
+import { renderMcqView, bindMcqView, startMcqForChapter, startMcqForTopic, jumpToMcqById, openSavedMcqExam, prepareReturnToMcq } from './ui/mcq-view.js?v=20';
 import { renderCodeView, bindCodeView } from './ui/code-view.js?v=17';
 import { renderMockExamView, bindMockExamView, openSavedFullMockExam } from './ui/mock-exam-view.js?v=16';
 import { renderExtrasView, bindExtrasView } from './ui/extras-view.js';
@@ -30,7 +30,7 @@ function downloadTextFile(filename, content, mime = 'text/plain;charset=utf-8') 
 async function boot() {
   let mcqBank = [];
   try {
-    const res = await fetch('./data/mcq-bank-elt3296.json');
+    const res = await fetch('./data/mcq-bank-elt3296.json?v=20');
     if (res.ok) mcqBank = await res.json();
   } catch (err) {
     console.error('Failed to load MCQ bank:', err);

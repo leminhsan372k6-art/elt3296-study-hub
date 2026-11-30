@@ -48,35 +48,6 @@ function shuffleQuestionOptions(q) {
   };
 }
 
-// Deterministic per-question shuffle using question id as seed.
-// Same question always maps to the same option order across page reloads,
-// so persisted mcqPracticePicks (stored as option index) stay valid.
-function seededRng(seed) {
-  let h = 0x9e3779b9;
-  for (let i = 0; i < seed.length; i++) {
-    h = Math.imul(h ^ seed.charCodeAt(i), 0x85ebca6b);
-    h ^= h >>> 13;
-  }
-  h = Math.imul(h, 0xc2b2ae35);
-  h ^= h >>> 16;
-  h = h >>> 0;
-  return () => {
-    h ^= h << 13; h ^= h >>> 17; h ^= h << 5;
-    return (h >>> 0) / 0x100000000;
-  };
-}
-
-function deterministicShuffleOptions(q) {
-  const rng = seededRng(String(q.id));
-  const tagged = q.options.map((text, idx) => ({ text, ok: idx === q.answer }));
-  // Fisher-Yates with seeded RNG
-  for (let i = tagged.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1));
-    [tagged[i], tagged[j]] = [tagged[j], tagged[i]];
-  }
-  return { ...q, options: tagged.map((m) => m.text), answer: tagged.findIndex((m) => m.ok) };
-}
-
 function buildRealistic20Exam(bank) {
   // Mirror real UET exam weights: Ch1: 7, Ch2: 3, Ch3: 3, Ch4: 3, Ch5: 2, Ch6: 1, Ch7: 1 = 20
   const quotas = { 1: 7, 2: 3, 3: 3, 4: 3, 5: 2, 6: 1, 7: 1 };
@@ -212,7 +183,7 @@ function rebuildPracticeList(bank, pinId = null) {
       list = [item, ...list];
     }
   }
-  mcqSession.practiceList = list.map(deterministicShuffleOptions);
+  mcqSession.practiceList = list;
 }
 
 function startNewExam(bank, state, persist, rerender) {
@@ -319,7 +290,7 @@ export function renderMcqView(state, bank) {
   }
 
   const realCount = bank.filter((q) => q.tag === 'real-exam').length;
-  const wrongList = bank.filter((q) => state.wrongMcqIds.has(q.id)).map(deterministicShuffleOptions);
+  const wrongList = bank.filter((q) => state.wrongMcqIds.has(q.id));
 
   let bodyHtml = '';
 
