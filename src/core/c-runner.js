@@ -166,16 +166,16 @@ function buildBatchSource(studentCode, testCases) {
 
     if (stdinBytes.length > 0) {
       L.push(`    static const unsigned char __in_${idx}[] = {${stdinBytes.join(',')}};`);
-      L.push(`    __elt_write_file("__elt_in.tmp", __in_${idx}, ${stdinBytes.length}, 0644);`);
+      L.push(`    __elt_write_file("../__elt_in_${idx}.tmp", __in_${idx}, ${stdinBytes.length}, 0644);`);
     } else {
-      L.push(`    __elt_write_file("__elt_in.tmp", (const unsigned char*)"", 0, 0644);`);
+      L.push(`    __elt_write_file("../__elt_in_${idx}.tmp", (const unsigned char*)"", 0, 0644);`);
     }
 
     L.push(`    int __op[2]; pipe(__op);`);
     L.push(`    fflush(stdout); fflush(stderr);`);
     L.push(`    pid_t __pid = fork();`);
     L.push(`    if (__pid == 0) {`);
-    L.push(`      int __ifd = open("__elt_in.tmp", O_RDONLY);`);
+    L.push(`      int __ifd = open("../__elt_in_${idx}.tmp", O_RDONLY);`);
     L.push(`      if (__ifd >= 0) { dup2(__ifd, STDIN_FILENO); close(__ifd); }`);
     L.push(`      dup2(__op[1], STDOUT_FILENO);`);
     L.push(`      close(__op[0]); close(__op[1]);`);
@@ -363,10 +363,13 @@ async function runViaJudge0Endpoint(baseUrl, languageId, engineLabel, source, si
   };
 }
 
-async function compileAndRunBatch(source) {
+async function compileAndRunBatch(source, { needsFullLinux = false } = {}) {
   // 4-Engine Tiered Failover Race (Godbolt GCC 14 + Judge0 CE -> automatic fallback to Judge0 Extra-CE + Wandbox):
-  // - Wave 1 starts immediately (2 fastest, rock-solid CORS servers).
-  // - Wave 2 automatically joins if Wave 1 both fail OR hasn't answered after 4s.
+  // - Godbolt's minimal nsjail lacks /usr/bin/* utilities (wc) AND caps pids.max at ~12 tasks total,
+  //   which causes valid exec*()/fork()/pthread_create() programs (e.g. CR-11 k=16, CR-13 wc, CR-21 k=12) to fail.
+  // - Whenever student code calls exec*(), fork(), or pthread_create(), we skip Godbolt and race
+  //   Judge0 CE + Wandbox in Wave 1 (both support full /usr/bin/* and 20+ concurrent procs/threads),
+  //   with Judge0 Extra-CE in Wave 2.
   // - First server to respond wins immediately and cancels all remaining requests.
   const controllers = [new AbortController(), new AbortController(), new AbortController(), new AbortController()];
   const abortOthers = (keepIdx) => {
@@ -402,12 +405,12 @@ async function compileAndRunBatch(source) {
     );
 
   try {
-    const pGodbolt = launch(0, 'Godbolt', runViaGodbolt);
     const pJudge0 = launch(1, 'Judge0', (s, sig) =>
       runViaJudge0Endpoint('https://ce.judge0.com', 50, 'Judge0 GCC', s, sig)
     );
-
-    const wave1 = Promise.any([pGodbolt, pJudge0]);
+    const wave1 = needsFullLinux
+      ? Promise.any([pJudge0, launch(3, 'Wandbox', runViaWandbox)])
+      : Promise.any([launch(0, 'Godbolt', runViaGodbolt), pJudge0]);
 
     // Trigger backup wave if Wave 1 doesn't finish in 4s OR fails immediately (e.g., 429 / ISP block)
     const wave2Trigger = new Promise((resolve) => {
@@ -429,6 +432,7 @@ async function compileAndRunBatch(source) {
       const pExtra = launch(2, 'Judge0-Extra', (s, sig) =>
         runViaJudge0Endpoint('https://extra-ce.judge0.com', 1, 'Judge0 Clang C11', s, sig)
       );
+      if (needsFullLinux) return pExtra;
       const pWandbox = launch(3, 'Wandbox', runViaWandbox);
       return Promise.any([pExtra, pWandbox]);
     });
@@ -468,7 +472,8 @@ export async function runRealTestSuite(studentCode, testCases, onProgress) {
   if (onProgress) onProgress(1, testCases.length, `Biên dịch 1 lần & chạy đồng loạt ${testCases.length} test case…`);
 
   const batchSource = buildBatchSource(studentCode, testCases);
-  const run = await compileAndRunBatch(batchSource);
+  const needsFullLinux = /\b(?:exec(?:l|le|lp|v|vp|ve|vpe)|fork|pthread_create)\s*\(/.test(String(studentCode || ''));
+  const run = await compileAndRunBatch(batchSource, { needsFullLinux });
   const elapsedMs = Date.now() - t0;
 
   if (run.compileError) {

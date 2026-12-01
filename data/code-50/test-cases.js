@@ -234,7 +234,7 @@ export const REAL_TEST_CASES = {
   'CR-24': [
     { name: 'Test mẫu', hidden: false, stdin: '3 2 4\n100 200 300\n0 1 50\n1 0 20\n2 2 10\n1 2 -5\n', expected: '2\n70 230 300' },
     { name: 'Test ẩn 1: Giao dịch chéo nhiều luồng + chỉ số sai', hidden: true, stdin: '2 4 5\n1000 1000\n0 1 100\n1 0 40\n0 1 50\n-1 0 10\n0 2 10\n', expected: '3\n890 1110', hint: 'Khóa min(u,v) trước max(u,v) chống deadlock và lọc u, v ngoài [0..M-1].' },
-    { name: 'Test ẩn 2: Bỏ qua amount == 0 và amount < 0 (cho phép trừ số dư âm)', hidden: true, stdin: '2 2 5\n50 10\n0 1 60\n0 1 0\n0 1 -20\n0 1 50\n0 1 1\n', expected: '3\n-61 121', hint: 'Theo đúng đề, hợp lệ khi 0 <= u, v < M, u != v và amount > 0 (không lọc theo số dư để kết quả đa luồng xác định).' },
+    { name: 'Test ẩn 2: Bỏ qua amount == 0 và amount < 0 (giữ đúng đề số dư đủ lớn)', hidden: true, stdin: '2 2 5\n500 100\n0 1 60\n0 1 0\n0 1 -20\n0 1 50\n0 1 1\n', expected: '3\n389 211', hint: 'Chỉ xử lý giao dịch có 0 <= u, v < M, u != v và amount > 0 (bỏ qua amount == 0 và amount < 0).' },
     { name: 'Test ẩn 3: Toàn bộ giao dịch tự chuyển u == v (bẫy self-deadlock)', hidden: true, stdin: '3 4 4\n100 200 300\n0 0 10\n1 1 20\n2 2 30\n0 0 50\n', expected: '0\n100 200 300', hint: 'Phải bỏ qua u == v TRƯỚC khi khóa mutex kẻo tự khóa cùng 1 mutex 2 lần gây deadlock!' },
     { name: 'Test ẩn 4: Stress AB-BA chéo 20 cặp đồng thời (4 luồng)', hidden: true, stdin: `2 4 40\n5000 5000\n${Array(20).fill('0 1 10\n1 0 10').join('\n')}\n`, expected: '40\n5000 5000', hint: '20 lần chuyển 0→1 và 20 lần chuyển 1→0 (10đ) phải hoàn tất 40/40 không deadlock và bảo toàn tổng.' },
     { name: 'Test ẩn 5: Số dư lớn kiểu long long (> 2^31)', hidden: true, stdin: '2 2 3\n1000000000 1000000000\n0 1 1000000\n0 1 1000000\n0 1 1000000\n', expected: '3\n997000000 1003000000', hint: 'Lưu mảng bal[] bằng kiểu long long.' },
@@ -365,7 +365,7 @@ export const REAL_TEST_CASES = {
     { name: 'Test ẩn 1: Không có ký tự chung (EMPTY)', hidden: true, stdin: 'ABC\nXYZ\n', expected: '0\nEMPTY', hint: 'Khi độ dài LCS bằng 0, dòng 2 bắt buộc in EMPTY.' },
     { name: 'Test ẩn 2: Hai chuỗi giống hệt nhau', hidden: true, stdin: 'LINUX\nLINUX\n', expected: '5\nLINUX', hint: 'Truy vết ngược rồi đảo lại để in đúng thứ tự xuôi.' },
     { name: 'Test ẩn 3: Độ dài 1 ký tự khớp & phân biệt hoa thường', hidden: true, stdin: 'aA\nA\n', expected: '1\nA', hint: 'Phân biệt hoa thường (a != A).' },
-    { name: 'Test ẩn 4: Quy ước ưu tiên đi LÊN khi hòa dp[i-1][j] == dp[i][j-1]', hidden: true, stdin: 'AB\nBA\n', expected: '1\nB', hint: 'Khi dp[i-1][j] >= dp[i][j-1] (tại (2,2): dp[1][2]=1, dp[2][1]=1), ưu tiên đi lên (i--) → chọn B!' },
+    { name: 'Test ẩn 4: Quy ước hòa dp[i-1][j] == dp[i][j-1] → đi TRÁI (j--)', hidden: true, stdin: 'AB\nBA\n', expected: '1\nB', hint: 'Theo đề: chỉ đi lên (i--) khi dp[i-1][j] > dp[i][j-1] (dấu > nghiêm ngặt); khi hòa tại (2,2) phải đi trái (j--) tới (2,1) → chọn B!' },
     { name: 'Test ẩn 5: Chuỗi con không liên tiếp xen kẽ', hidden: true, stdin: 'AGGTAB\nGXTXAYB\n', expected: '4\nGTAB', hint: 'Đảm bảo truy vết đi đúng khi X[i-1] == Y[j-1] (i--, j--).' },
   ],
 
